@@ -56,12 +56,12 @@
     <div class="grid md:grid-cols-2 gap-6">
         <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-6">
             <h2 class="font-bold mb-4">Bewerbungsaktivität</h2>
-            <canvas id="monthlyChart" height="220"></canvas>
+            <div wire:ignore><canvas id="monthlyChart" height="220"></canvas></div>
         </div>
 
         <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-6">
             <h2 class="font-bold mb-4">Status-Verteilung</h2>
-            <canvas id="statusChart" height="220"></canvas>
+            <div wire:ignore><canvas id="statusChart" height="220"></canvas></div>
         </div>
     </div>
 

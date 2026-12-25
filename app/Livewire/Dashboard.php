@@ -6,10 +6,17 @@ use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Dashboard extends Component
 {
+    #[On('application-created')]
+    public function refreshDashboard(): void
+    {
+        // Löst nur ein neues Rendern aus
+    }
+
     public function render(): View
     {
         $applications = Application::where('user_id', Auth::id())
