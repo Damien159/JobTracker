@@ -183,6 +183,7 @@ class Create extends Component
         ]);
 
         $this->reset(); // Formular leeren für die nächste Eingabe
+        $this->mount(); // Datum wieder auf heute setzen
         $this->dispatch('application-created'); // Event an Index senden
         $this->dispatch('close-modal', name: 'create-application'); // Modal schließen
     }
