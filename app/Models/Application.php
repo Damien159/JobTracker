@@ -61,7 +61,7 @@ class Application extends Model
      */
     public function statusHistories(): HasMany
     {
-        return $this->hasMany(ApplicationStatusHistory::class)->orderByDesc('changed_at');
+        return $this->hasMany(ApplicationStatusHistory::class)->orderByDesc('changed_at')->orderByDesc('id');
     }
 
     /**
