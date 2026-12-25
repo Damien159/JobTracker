@@ -15,7 +15,7 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
+    ->use(RefreshDatabase::class)
     ->in('Feature');
 
 /*
@@ -47,4 +47,16 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+function createApplication(App\Models\User $user, array $attributes = [], string $company = 'Testfirma'): App\Models\Application
+{
+    return App\Models\Application::create(array_merge([
+        'user_id' => $user->id,
+        'company_id' => App\Models\Company::create(['name' => $company])->id,
+        'job_title' => 'Entwickler',
+        'application_date' => '2026-09-01',
+        'application_type' => 'ausschreibung',
+        'source' => 'linkedin',
+    ], $attributes));
 }
