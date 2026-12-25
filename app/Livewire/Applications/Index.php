@@ -25,6 +25,8 @@ class Index extends Component
 
     public function updateStatus(int $applicationId, string $newStatus): void
     {
+        abort_unless(in_array($newStatus, ['beworben', 'interview', 'zusage', 'absage'], true), 422);
+
         $application = Application::where('user_id', Auth::id())->findOrFail($applicationId);
 
         ApplicationStatusHistory::create([
