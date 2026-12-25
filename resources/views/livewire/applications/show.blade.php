@@ -111,7 +111,7 @@
                 <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-6">
                     <h2 class="font-bold mb-4">Status-Verlauf</h2>
                     <ul class="space-y-4">
-                        @foreach ($application->statusHistories->sortBy('changed_at') as $history)
+                        @foreach ($application->statusHistories->reverse() as $history)
                             <li class="flex gap-3">
                                 <div class="w-2 h-2 rounded-full bg-brand-accent mt-1.5 shrink-0"></div>
                                 <div>
