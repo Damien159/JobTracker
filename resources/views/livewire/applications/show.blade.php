@@ -22,7 +22,7 @@
             <div class="flex items-start justify-between gap-4">
                 <div class="flex items-center gap-4">
                     <div class="w-12 h-12 rounded-full bg-brand-dark dark:bg-neutral-700 text-white flex items-center justify-center text-base font-bold shrink-0">
-                        {{ strtoupper(substr($application->company->name, 0, 1)) }}
+                        {{ mb_strtoupper(mb_substr($application->company->name, 0, 1)) }}
                     </div>
                     <div>
                         <h1 class="text-xl font-bold">{{ $application->job_title }}</h1>
@@ -137,7 +137,7 @@
                         <h2 class="font-bold mb-4">Ansprechpartner</h2>
                         <div class="flex items-center gap-3 mb-3">
                             <div class="w-10 h-10 rounded-full bg-brand-gray/20 text-brand-dark dark:text-white flex items-center justify-center text-sm font-bold shrink-0">
-                                {{ strtoupper(substr($application->contact->name, 0, 1)) }}
+                                {{ mb_strtoupper(mb_substr($application->contact->name, 0, 1)) }}
                             </div>
                             <div>
                                 <p class="font-medium text-sm">{{ $application->contact->name }}</p>

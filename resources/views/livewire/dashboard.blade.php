@@ -149,7 +149,7 @@
                         <td class="px-6 py-4">
                             <a href="{{ route('applications.show', $application->id) }}" wire:navigate class="flex items-center gap-3">
                                 <div class="w-8 h-8 rounded-full bg-brand-dark dark:bg-neutral-700 text-white flex items-center justify-center text-xs font-bold shrink-0">
-                                    {{ strtoupper(substr($application->company->name, 0, 1)) }}
+                                    {{ mb_strtoupper(mb_substr($application->company->name, 0, 1)) }}
                                 </div>
                                 <span class="font-medium">{{ $application->company->name }}</span>
                             </a>
