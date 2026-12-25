@@ -88,7 +88,7 @@
                                         class="flex items-center gap-3 group">
                                         <div
                                             class="w-9 h-9 rounded-full bg-brand-dark dark:bg-neutral-700 text-white flex items-center justify-center text-xs font-bold shrink-0">
-                                            {{ strtoupper(substr($application->company->name, 0, 1)) }}
+                                            {{ mb_strtoupper(mb_substr($application->company->name, 0, 1)) }}
                                         </div>
                                         <span class="font-medium group-hover:text-brand-accent transition-colors">
                                             {{ $application->company->name }}
