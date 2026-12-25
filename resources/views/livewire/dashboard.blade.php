@@ -202,13 +202,15 @@
         },
     });
 
+    const statusColors = { beworben: '#3B82F6', interview: '#F59E0B', zusage: '#10B981', absage: '#EF4444' };
+
     new Chart(document.getElementById('statusChart'), {
         type: 'doughnut',
         data: {
             labels: Object.keys(statusData),
             datasets: [{
                 data: Object.values(statusData),
-                backgroundColor: ['#3B82F6', '#F59E0B', '#FD105E', '#EF4444'],
+                backgroundColor: Object.keys(statusData).map((status) => statusColors[status]),
                 borderWidth: 0,
             }],
         },
