@@ -36,7 +36,7 @@ class Application extends Model
     }
 
     /**
-     * @phpstan-return BelongsTo<User, self>
+     * @phpstan-return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
@@ -44,7 +44,7 @@ class Application extends Model
     }
 
     /**
-     * @phpstan-return BelongsTo<Company, self>
+     * @phpstan-return BelongsTo<Company, $this>
      */
     public function company(): BelongsTo
     {
@@ -52,7 +52,7 @@ class Application extends Model
     }
 
     /**
-     * @phpstan-return BelongsTo<Contact, self>
+     * @phpstan-return BelongsTo<Contact, $this>
      */
     public function contact(): BelongsTo
     {
@@ -60,7 +60,7 @@ class Application extends Model
     }
 
     /**
-     * @phpstan-return HasMany<ApplicationStatusHistory, self>
+     * @phpstan-return HasMany<ApplicationStatusHistory, $this>
      */
     public function statusHistories(): HasMany
     {
@@ -68,7 +68,7 @@ class Application extends Model
     }
 
     /**
-     * @phpstan-return HasMany<ApplicationDocument, self>
+     * @phpstan-return HasMany<ApplicationDocument, $this>
      */
     public function documents(): HasMany
     {

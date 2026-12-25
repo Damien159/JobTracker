@@ -62,7 +62,7 @@ class User extends Authenticatable implements PasskeyUser
     }
 
     /**
-     * @phpstan-return HasMany<Application, self>
+     * @phpstan-return HasMany<Application, $this>
      */
     public function applications(): HasMany
     {

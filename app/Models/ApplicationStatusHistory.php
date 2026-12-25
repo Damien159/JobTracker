@@ -14,7 +14,7 @@ class ApplicationStatusHistory extends Model
     ];
 
     /**
-     * @phpstan-return BelongsTo<Application, self>
+     * @phpstan-return BelongsTo<Application, $this>
      */
     public function application(): BelongsTo
     {
