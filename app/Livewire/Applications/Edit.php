@@ -98,7 +98,8 @@ class Edit extends Component
             return;
         }
 
-        $this->companySuggestions = Company::where('name', 'like', '%'.$this->companyName.'%')
+        $this->companySuggestions = Company::ownedBy(Auth::id())
+            ->where('name', 'like', '%'.$this->companyName.'%')
             ->limit(5)
             ->get(['id', 'name'])
             ->toArray();
@@ -121,7 +122,8 @@ class Edit extends Component
             return;
         }
 
-        $this->contactSuggestions = Contact::where('company_id', $this->selectedCompanyId)
+        $this->contactSuggestions = Contact::ownedBy(Auth::id())
+            ->where('company_id', $this->selectedCompanyId)
             ->where('name', 'like', '%'.$this->contactName.'%')
             ->limit(5)
             ->get(['id', 'name', 'email', 'phone', 'position'])
@@ -131,7 +133,7 @@ class Edit extends Component
     public function selectContact(int $contactId): void
     {
         /** @var Contact $contact */
-        $contact = Contact::findOrFail($contactId);
+        $contact = Contact::ownedBy(Auth::id())->findOrFail($contactId);
 
         $this->selectedContactId = $contact->id;
         $this->contactName = $contact->name;
@@ -163,14 +165,14 @@ class Edit extends Component
 
         /** @var Company $company */
         $company = $this->selectedCompanyId
-            ? Company::findOrFail($this->selectedCompanyId)
+            ? Company::ownedBy(Auth::id())->findOrFail($this->selectedCompanyId)
             : Company::create(['name' => $this->companyName, 'website' => $this->companyWebsite ?: null]);
 
         $contact = null;
         if (! empty($this->contactName)) {
             /** @var Contact $contact */
             $contact = $this->selectedContactId
-                ? Contact::findOrFail($this->selectedContactId)
+                ? Contact::ownedBy(Auth::id())->findOrFail($this->selectedContactId)
                 : Contact::create([
                     'company_id' => $company->id,
                     'name' => $this->contactName,

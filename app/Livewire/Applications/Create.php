@@ -70,7 +70,8 @@ class Create extends Component
             return;
         }
 
-        $this->companySuggestions = Company::where('name', 'like', '%'.$this->companyName.'%')
+        $this->companySuggestions = Company::ownedBy(Auth::id())
+            ->where('name', 'like', '%'.$this->companyName.'%')
             ->limit(5)
             ->get(['id', 'name'])
             ->toArray();
@@ -96,7 +97,8 @@ class Create extends Component
             return;
         }
 
-        $this->contactSuggestions = Contact::where('company_id', $this->selectedCompanyId)
+        $this->contactSuggestions = Contact::ownedBy(Auth::id())
+            ->where('company_id', $this->selectedCompanyId)
             ->where('name', 'like', '%'.$this->contactName.'%')
             ->limit(5)
             ->get(['id', 'name', 'email', 'phone', 'position'])
@@ -106,7 +108,7 @@ class Create extends Component
     public function selectContact(int $contactId): void
     {
         /** @var Contact $contact */
-        $contact = Contact::findOrFail($contactId);
+        $contact = Contact::ownedBy(Auth::id())->findOrFail($contactId);
 
         $this->selectedContactId = $contact->id;
         $this->contactName = $contact->name;
@@ -118,7 +120,8 @@ class Create extends Component
 
     private function loadContactSuggestionsForCompany(int $companyId): void
     {
-        $this->contactSuggestions = Contact::where('company_id', $companyId)
+        $this->contactSuggestions = Contact::ownedBy(Auth::id())
+            ->where('company_id', $companyId)
             ->limit(5)
             ->get(['id', 'name', 'email', 'phone', 'position'])
             ->toArray();
@@ -144,7 +147,7 @@ class Create extends Component
         // Firma: bestehende verwenden, oder neue anlegen (find-or-create)
         /** @var Company $company */
         $company = $this->selectedCompanyId
-            ? Company::findOrFail($this->selectedCompanyId)
+            ? Company::ownedBy(Auth::id())->findOrFail($this->selectedCompanyId)
             : Company::create([
                 'name' => $this->companyName,
                 'website' => $this->companyWebsite ?: null,
@@ -155,7 +158,7 @@ class Create extends Component
         if (! empty($this->contactName)) {
             /** @var Contact $contact */
             $contact = $this->selectedContactId
-                ? Contact::findOrFail($this->selectedContactId)
+                ? Contact::ownedBy(Auth::id())->findOrFail($this->selectedContactId)
                 : Contact::create([
                     'company_id' => $company->id,
                     'name' => $this->contactName,
