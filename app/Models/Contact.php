@@ -12,6 +12,9 @@ class Contact extends Model
     protected $fillable = ['company_id', 'name', 'email', 'phone', 'position'];
 
     // Nur Einträge, die in eigenen Bewerbungen vorkommen
+    /**
+     * @param  Builder<covariant static>  $query
+     */
     public function scopeOwnedBy(Builder $query, int|string|null $userId): void
     {
         $query->whereHas('applications', fn (Builder $q) => $q->where('user_id', $userId));
