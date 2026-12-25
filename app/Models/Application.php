@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Application extends Model
 {
@@ -27,9 +28,11 @@ class Application extends Model
         'desired_salary' => 'decimal:2',
     ];
 
-    public function application(): BelongsTo
+    protected static function booted(): void
     {
-        return $this->belongsTo(Application::class);
+        static::deleted(function (Application $application) {
+            Storage::disk('local')->deleteDirectory('application-documents/'.$application->id);
+        });
     }
 
     /**
