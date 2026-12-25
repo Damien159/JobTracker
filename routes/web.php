@@ -20,6 +20,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::get('/documents/{document}/download', function (ApplicationDocument $document) {
     abort_unless($document->application->user_id === Auth::id(), 403);
 
+    abort_unless(Storage::disk('local')->exists($document->path), 404);
+
     return response()->download(
         Storage::disk('local')->path($document->path),
         $document->original_filename
