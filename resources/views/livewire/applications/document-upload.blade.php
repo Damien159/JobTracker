@@ -41,7 +41,7 @@
                     class="flex items-center justify-between px-3 py-2.5 rounded-lg border border-gray-200 dark:border-neutral-800">
                     <div class="flex items-center gap-3">
                         <div class="w-8 h-8 rounded bg-red-500/10 flex items-center justify-center shrink-0">
-                            <span class="text-red-600 text-[10px] font-bold">PDF</span>
+                            <span class="text-red-600 text-[10px] font-bold">{{ strtoupper(pathinfo($document->original_filename, PATHINFO_EXTENSION)) }}</span>
                         </div>
                         <span class="text-sm font-medium">{{ $document->original_filename }}</span>
                     </div>
