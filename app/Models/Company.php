@@ -28,7 +28,7 @@ class Company extends Model
     }
 
     /**
-     * @return HasMany<\App\Models\Application, $this>
+     * @return HasMany<Application, $this>
      */
     public function applications(): HasMany
     {

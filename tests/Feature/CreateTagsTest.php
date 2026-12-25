@@ -2,8 +2,6 @@
 
 use App\Livewire\Applications\Create;
 use App\Models\Application;
-use App\Models\Company;
-use App\Models\Contact;
 use App\Models\User;
 use Livewire\Livewire;
 
