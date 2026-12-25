@@ -5,6 +5,7 @@ namespace App\Livewire\Applications;
 use App\Models\Application;
 use App\Models\Company;
 use App\Models\Contact;
+use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
@@ -190,7 +191,7 @@ class Edit extends Component
         ]);
 
         $this->dispatch('application-updated');
-        $this->dispatch('close-modal', name: 'edit-application');
+        Flux::modals()->close();
     }
 
     public function render(): View

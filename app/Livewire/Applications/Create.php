@@ -6,6 +6,7 @@ use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
 use App\Models\Company;
 use App\Models\Contact;
+use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
@@ -185,7 +186,7 @@ class Create extends Component
         $this->reset(); // Formular leeren für die nächste Eingabe
         $this->mount(); // Datum wieder auf heute setzen
         $this->dispatch('application-created'); // Event an Index senden
-        $this->dispatch('close-modal', name: 'create-application'); // Modal schließen
+        Flux::modals()->close(); // Modal schließen
     }
 
     public function render(): View
