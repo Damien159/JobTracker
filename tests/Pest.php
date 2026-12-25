@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\Application;
+use App\Models\Company;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -49,11 +52,11 @@ function something()
     // ..
 }
 
-function createApplication(App\Models\User $user, array $attributes = [], string $company = 'Testfirma'): App\Models\Application
+function createApplication(User $user, array $attributes = [], string $company = 'Testfirma'): Application
 {
-    return App\Models\Application::create(array_merge([
+    return Application::create(array_merge([
         'user_id' => $user->id,
-        'company_id' => App\Models\Company::create(['name' => $company])->id,
+        'company_id' => Company::create(['name' => $company])->id,
         'job_title' => 'Entwickler',
         'application_date' => '2026-09-01',
         'application_type' => 'ausschreibung',

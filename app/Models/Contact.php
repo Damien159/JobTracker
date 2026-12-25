@@ -21,7 +21,7 @@ class Contact extends Model
     }
 
     /**
-     * @return BelongsTo<\App\Models\Company, $this>
+     * @return BelongsTo<Company, $this>
      */
     public function company(): BelongsTo
     {
@@ -29,7 +29,7 @@ class Contact extends Model
     }
 
     /**
-     * @return HasMany<\App\Models\Application, $this>
+     * @return HasMany<Application, $this>
      */
     public function applications(): HasMany
     {

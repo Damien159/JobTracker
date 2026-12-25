@@ -2,10 +2,10 @@
 
 use App\Livewire\Applications\Create;
 use App\Livewire\Applications\Edit;
-use App\Models\Application;
 use App\Models\Company;
 use App\Models\Contact;
 use App\Models\User;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -25,4 +25,4 @@ test('companies of other users are not suggested', function (string $component) 
 
 test('contacts of other users cannot be loaded', function () {
     Livewire::test(Create::class)->call('selectContact', $this->contact->id);
-})->throws(Illuminate\Database\Eloquent\ModelNotFoundException::class);
+})->throws(ModelNotFoundException::class);
