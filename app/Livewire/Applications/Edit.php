@@ -166,7 +166,8 @@ class Edit extends Component
         /** @var Company $company */
         $company = $this->selectedCompanyId
             ? Company::ownedBy(Auth::id())->findOrFail($this->selectedCompanyId)
-            : Company::create(['name' => $this->companyName, 'website' => $this->companyWebsite ?: null]);
+            : (Company::ownedBy(Auth::id())->where('name', $this->companyName)->first()
+                ?? Company::create(['name' => $this->companyName, 'website' => $this->companyWebsite ?: null]));
 
         $contact = null;
         if (! empty($this->contactName)) {
