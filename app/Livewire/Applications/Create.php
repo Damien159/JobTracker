@@ -157,16 +157,19 @@ class Create extends Component
         // Kontakt: nur wenn Name angegeben wurde
         $contact = null;
         if (! empty($this->contactName)) {
-            /** @var Contact $contact */
+            // Ein Kontakt wird nur wiederverwendet, wenn er zur gewählten Firma gehört
             $contact = $this->selectedContactId
-                ? Contact::ownedBy(Auth::id())->findOrFail($this->selectedContactId)
-                : Contact::create([
-                    'company_id' => $company->id,
-                    'name' => $this->contactName,
-                    'email' => $this->contactEmail ?: null,
-                    'phone' => $this->contactPhone ?: null,
-                    'position' => $this->contactPosition ?: null,
-                ]);
+                ? Contact::ownedBy(Auth::id())->where('company_id', $company->id)->find($this->selectedContactId)
+                : null;
+
+            $contact ??= new Contact(['company_id' => $company->id]);
+
+            $contact->fill([
+                'name' => $this->contactName,
+                'email' => $this->contactEmail ?: null,
+                'phone' => $this->contactPhone ?: null,
+                'position' => $this->contactPosition ?: null,
+            ])->save();
         }
 
         $application = Application::create([
