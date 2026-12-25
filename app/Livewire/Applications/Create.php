@@ -135,7 +135,7 @@ class Create extends Component
             'desiredSalary' => ['nullable', 'numeric', 'min:0'],
             'applicationType' => ['required', 'in:initiativ,ausschreibung'],
             'source' => ['required', 'in:linkedin,firmenwebsite,karriereportal,empfehlung,sonstiges'],
-            'tags' => $this->tags ?: null,
+            'tags' => ['nullable', 'string', 'max:255'],
         ]);
 
         // Firma: bestehende verwenden, oder neue anlegen (find-or-create)
@@ -170,6 +170,7 @@ class Create extends Component
             'application_date' => $this->applicationDate,
             'job_posting_url' => $this->jobPostingUrl ?: null,
             'notes' => $this->notes ?: null,
+            'tags' => $this->tags ?: null,
             'desired_salary' => $this->desiredSalary,
             'application_type' => $this->applicationType,
             'source' => $this->source,
