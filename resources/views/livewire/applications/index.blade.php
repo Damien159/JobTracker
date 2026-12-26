@@ -25,6 +25,10 @@
                 </select>
             </div>
 
+            <a href="{{ route('applications.import') }}" wire:navigate class="ml-auto text-brand-accent text-sm whitespace-nowrap">
+                Ordner importieren
+            </a>
+
             <flux:modal.trigger name="create-application">
                 <flux:button variant="primary" class="bg-brand-accent hover:bg-brand-accent/90 whitespace-nowrap h-10">
                     + Neue Bewerbung
