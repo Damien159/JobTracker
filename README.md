@@ -7,6 +7,8 @@ Laravel/Livewire Webanwendung zur zentralen Verwaltung, Organisation und statist
 
 JobTracker ist ein persönliches Lern und Portfolio Projekt, das den gesamten Bewerbungsprozess an einem Ort abbildet: von der ersten Bewerbung über Ansprechpartner und Status, Verlauf bis hin zu Bewerbungsunterlagen (Lebenslauf, Anschreiben).
 
+Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verliert ohne System schnell den Überblick.
+
 ## Tech-Stack
 
 - **Backend:** PHP, Laravel, Livewire
