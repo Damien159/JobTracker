@@ -82,16 +82,8 @@ Eigenes Farbsystem statt Standard-Palette:
 ## Lokale Einrichtung
 
 ```bash
-composer install
-npm install
-cp .env.example .env
-php artisan key:generate
+composer setup
+composer run dev
 ```
 
-`.env` mit lokalen DB-Zugangsdaten anpassen, dann:
-
-```bash
-php artisan migrate
-npm run dev
-php artisan serve
-```
+`composer setup` installiert alle Abhängigkeiten, legt die `.env` an, migriert die Datenbank und baut die Assets. Standard ist SQLite. Für MySQL vorher `.env` aus `.env.example` kopieren und die `DB_*`-Werte anpassen.
