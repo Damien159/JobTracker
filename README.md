@@ -72,6 +72,16 @@ Die Dateiart wird am Dateinamen erkannt (`Lebenslauf`, `CV`, `Motivation`, `Ansc
 - Die Texterkennung läuft lokal, es werden keine Dokumente an externe Dienste geschickt.
 - Beim Löschen einer Bewerbung werden auch ihre Dateien entfernt.
 
+## Ordner-Import
+
+Unter „Ordner importieren“ lässt sich ein Bewerbungsordner in den Browser ziehen.
+
+- **Ordnername:** liefert Firma, Bewerbungsdatum und Status, zum Beispiel `Acme GmbH 01.09.2026 Absage`.
+- **Motivationsschreiben:** liefert Jobtitel (Zeile „Bewerbung als …“), Ansprechperson, E-Mail und Telefon.
+- **Lebenslauf:** dient als Vergleich, damit eigene Kontaktdaten nicht als Ansprechpartner übernommen werden.
+
+Die Dateiart wird am Dateinamen erkannt (`Lebenslauf`, `CV`, `Motivation`, `Anschreiben`). Vor dem Speichern lassen sich alle Werte prüfen und korrigieren.
+
 ## Design
 
 Eigenes Farbsystem statt Standard-Palette:
