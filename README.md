@@ -143,3 +143,13 @@ Führt Code-Stil (Pint), statische Analyse (PHPStan) und die Pest-Tests aus.
 - Pro Datei sind höchstens 10 MB erlaubt.
 - Firmen und Kontakte haben noch keine eigene `user_id`, die Trennung läuft über die Bewerbungen.
 - Die Dashboard-Charts aktualisieren sich erst nach einem Neuladen.
+
+
+## Upload-Limits
+
+Für den Ordner-Import reichen die Standardwerte von PHP nicht aus. In der `php.ini`:
+
+```ini
+upload_max_filesize = 12M
+post_max_size = 64M
+```
