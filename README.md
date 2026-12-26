@@ -48,6 +48,16 @@ Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verlie
 - [ ] Automatische E-Mail-Statuserkennung
 - [ ] Import mehrerer Ordner auf einmal
 
+## Ordner-Import
+
+Unter „Ordner importieren“ lässt sich ein Bewerbungsordner in den Browser ziehen.
+
+- **Ordnername:** liefert Firma, Bewerbungsdatum und Status, zum Beispiel `Acme GmbH 01.09.2026 Absage`.
+- **Motivationsschreiben:** liefert Jobtitel (Zeile „Bewerbung als …“), Ansprechperson, E-Mail und Telefon.
+- **Lebenslauf:** dient als Vergleich, damit eigene Kontaktdaten nicht als Ansprechpartner übernommen werden.
+
+Die Dateiart wird am Dateinamen erkannt (`Lebenslauf`, `CV`, `Motivation`, `Anschreiben`). Vor dem Speichern lassen sich alle Werte prüfen und korrigieren.
+
 ## Design
 
 Eigenes Farbsystem statt Standard-Palette:
