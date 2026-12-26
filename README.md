@@ -46,9 +46,13 @@ Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verlie
 
 ## Geplant
 
+
+## Geplant
+
 - [ ] Gamification (Streak-System)
 - [ ] Automatische E-Mail-Erinnerungen (5 Tage ohne Rückmeldung)
 - [ ] Automatische E-Mail-Statuserkennung
+- [ ] Import mehrerer Ordner auf einmal
 - [ ] Import mehrerer Ordner auf einmal
 
 ## Ordner-Import
