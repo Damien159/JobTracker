@@ -87,3 +87,13 @@ composer run dev
 ```
 
 `composer setup` installiert alle Abhängigkeiten, legt die `.env` an, migriert die Datenbank und baut die Assets. Standard ist SQLite. Für MySQL vorher `.env` aus `.env.example` kopieren und die `DB_*`-Werte anpassen.
+
+
+## Upload-Limits
+
+Für den Ordner-Import reichen die Standardwerte von PHP nicht aus. In der `php.ini`:
+
+```ini
+upload_max_filesize = 12M
+post_max_size = 64M
+```
