@@ -42,6 +42,7 @@ Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verlie
 - [x] Dokumenten-Upload (Lebenslauf/Anschreiben, PDF/Word, privat gespeichert mit Zugriffskontrolle)
 - [x] Tags pro Bewerbung (kommagetrennt, als Badges angezeigt)
 - [x] Import eines Bewerbungsordners per Drag-and-drop
+- [x] Import eines Bewerbungsordners per Drag-and-drop
 
 ## Geplant
 
