@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Applications\Import;
 use App\Livewire\Applications\Index;
 use App\Livewire\Applications\Show;
 use App\Livewire\Dashboard;
@@ -14,6 +15,7 @@ Route::redirect('/', '/login')->name('home');
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', Dashboard::class)->name('dashboard');
     Route::get('/applications', Index::class)->name('applications.index');
+    Route::get('/applications/import', Import::class)->name('applications.import');
     Route::get('/applications/{applicationId}', Show::class)->name('applications.show');
 });
 
