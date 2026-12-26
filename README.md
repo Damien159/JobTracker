@@ -11,9 +11,11 @@ Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verlie
 
 ## Tech-Stack
 
-- **Backend:** PHP, Laravel, Livewire
-- **Frontend:** Blade, Tailwind CSS, Flux UI
-- **Datenbank:** MySQL
+- **Backend:** PHP 8.4, Laravel 13, Livewire 4
+- **Frontend:** Blade, Tailwind CSS, Flux UI, Chart.js
+- **Datenbank:** MySQL (lokal) oder SQLite
+- **Dokumente:** smalot/pdfparser für PDF, ZipArchive für Word
+- **Qualität:** Pest, PHPStan (Larastan), Laravel Pint
 - **Auth:** Laravel-Livewire-Starterkit (E-Mail/Passwort)
 
 ## Aktueller Stand
