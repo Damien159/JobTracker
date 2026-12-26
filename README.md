@@ -9,6 +9,8 @@ JobTracker ist ein persönliches Lern und Portfolio Projekt, das den gesamten Be
 
 Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verliert ohne System schnell den Überblick.
 
+Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verliert ohne System schnell den Überblick.
+
 ## Tech-Stack
 
 - **Backend:** PHP 8.4, Laravel 13, Livewire 4
