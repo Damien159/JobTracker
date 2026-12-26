@@ -97,3 +97,11 @@ Für den Ordner-Import reichen die Standardwerte von PHP nicht aus. In der `php.
 upload_max_filesize = 12M
 post_max_size = 64M
 ```
+
+## Tests
+
+```bash
+composer test
+```
+
+Führt Code-Stil (Pint), statische Analyse (PHPStan) und die Pest-Tests aus.
