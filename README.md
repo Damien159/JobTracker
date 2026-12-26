@@ -103,6 +103,13 @@ Eigenes Farbsystem statt Standard-Palette:
 - Node.js 22
 - MySQL oder SQLite
 
+## Voraussetzungen
+
+- PHP 8.4 oder neuer mit den Erweiterungen `zip`, `mbstring` und dem passenden PDO-Treiber
+- Composer 2
+- Node.js 22
+- MySQL oder SQLite
+
 ## Lokale Einrichtung
 
 ```bash
