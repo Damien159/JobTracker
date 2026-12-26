@@ -40,9 +40,13 @@ Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verlie
 - [x] Dokumenten-Upload (Lebenslauf/Anschreiben, PDF/Word, privat gespeichert mit Zugriffskontrolle)
 - [x] Tags pro Bewerbung (kommagetrennt, als Badges angezeigt)
 - [x] Import eines Bewerbungsordners per Drag-and-drop
+
+## Geplant
+
 - [ ] Gamification (Streak-System)
 - [ ] Automatische E-Mail-Erinnerungen (5 Tage ohne Rückmeldung)
 - [ ] Automatische E-Mail-Statuserkennung
+- [ ] Import mehrerer Ordner auf einmal
 
 ## Design
 
