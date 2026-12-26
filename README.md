@@ -82,6 +82,13 @@ Unter „Ordner importieren“ lässt sich ein Bewerbungsordner in den Browser z
 
 Die Dateiart wird am Dateinamen erkannt (`Lebenslauf`, `CV`, `Motivation`, `Anschreiben`). Vor dem Speichern lassen sich alle Werte prüfen und korrigieren.
 
+## Datenschutz und Sicherheit
+
+- Unterlagen werden auf dem privaten Laravel-Disk gespeichert, nicht im öffentlichen Verzeichnis.
+- Bewerbungen und Downloads sind an den angemeldeten Benutzer gebunden.
+- Die Texterkennung läuft lokal, es werden keine Dokumente an externe Dienste geschickt.
+- Beim Löschen einer Bewerbung werden auch ihre Dateien entfernt.
+
 ## Design
 
 Eigenes Farbsystem statt Standard-Palette:
