@@ -1,6 +1,6 @@
 # JobTracker
 
-Laravel/Livewire Webanwendung zur zentralen Verwaltung, Organisation und statistischen Auswertung von Bewerbungen. Mit übersichtlichem Dashboard, Streak-System und automatischen Erinnerungen für einen strukturierten und effizienten Bewerbungsprozess.
+Laravel/Livewire Webanwendung zur zentralen Verwaltung, Organisation und statistischen Auswertung von Bewerbungen. Mit Dashboard, Statusverlauf, Dokumentenablage und Import ganzer Bewerbungsordner.
 
 
 ## Über das Projekt
