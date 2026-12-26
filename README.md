@@ -72,6 +72,13 @@ Eigenes Farbsystem statt Standard-Palette:
 - `#474747` – sekundäre Fläche/Text
 - `#FD105E` – Akzentfarbe (Buttons, Links, Fokus-Zustände)
 
+## Voraussetzungen
+
+- PHP 8.4 oder neuer mit den Erweiterungen `zip`, `mbstring` und dem passenden PDO-Treiber
+- Composer 2
+- Node.js 22
+- MySQL oder SQLite
+
 ## Lokale Einrichtung
 
 ```bash
