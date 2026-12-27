@@ -5,6 +5,7 @@ namespace App\Livewire\Applications;
 use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -38,8 +39,16 @@ class Index extends Component
 
     public function render(): View
     {
-        $applications = Application::query()
-            ->where('user_id', Auth::id())
+        return view('livewire.applications.index', [
+            'applications' => $this->filteredApplications()->get(),
+        ]);
+    }
+
+    /** @return Builder<Application> */
+    private function filteredApplications(): Builder
+    {
+        return Application::query()
+            ->where('applications.user_id', Auth::id())
             ->with(['company', 'statusHistories'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
@@ -58,11 +67,6 @@ class Index extends Component
                 });
             })
             ->when($this->sortBy === 'company', fn ($q) => $q->join('companies', 'companies.id', '=', 'applications.company_id')->orderBy('companies.name')->select('applications.*'))
-            ->when($this->sortBy === 'date', fn ($q) => $q->latest('application_date'))
-            ->get();
-
-        return view('livewire.applications.index', [
-            'applications' => $applications,
-        ]);
+            ->when($this->sortBy === 'date', fn ($q) => $q->latest('application_date'));
     }
 }
