@@ -63,7 +63,9 @@
                 <div class="w-12 h-12 rounded-full bg-brand-accent/10 flex items-center justify-center mx-auto mb-4">
                     <flux:icon name="briefcase" class="size-6 text-brand-accent" />
                 </div>
-                <p class="text-gray-500 mb-3">Noch keine Bewerbungen erfasst.</p>
+                <p class="text-gray-500 mb-3">
+                    {{ $search || $statusFilter || $sourceFilter || $period ? 'Keine Treffer für diese Filter.' : 'Noch keine Bewerbungen erfasst.' }}
+                </p>
                 <flux:modal.trigger name="create-application">
                     <flux:button variant="ghost" class="text-brand-accent">
                         Erste Bewerbung anlegen
