@@ -18,6 +18,16 @@
                     <option value="absage">Absage</option>
                 </select>
 
+                <select wire:model.live="sourceFilter"
+                    class="h-10 rounded-lg border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-sm px-3 focus:ring-2 focus:ring-brand-accent">
+                    <option value="">Quelle</option>
+                    <option value="linkedin">LinkedIn</option>
+                    <option value="firmenwebsite">Firmenwebsite</option>
+                    <option value="karriereportal">Karriereportal</option>
+                    <option value="empfehlung">Empfehlung</option>
+                    <option value="sonstiges">Sonstiges</option>
+                </select>
+
                 <select wire:model.live="sortBy"
                     class="h-10 rounded-lg border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-sm px-3 focus:ring-2 focus:ring-brand-accent">
                     <option value="date">Neueste zuerst</option>
