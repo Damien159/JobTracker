@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Company extends Model
 {
-    protected $fillable = ['name', 'website', 'notes'];
+    protected $fillable = ['user_id', 'name', 'website', 'notes'];
 
     // Nur Einträge, die in eigenen Bewerbungen vorkommen
     /**

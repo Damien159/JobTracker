@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Contact extends Model
 {
-    protected $fillable = ['company_id', 'name', 'email', 'phone', 'position'];
+    protected $fillable = ['user_id', 'company_id', 'name', 'email', 'phone', 'position'];
 
     // Nur Einträge, die in eigenen Bewerbungen vorkommen
     /**
