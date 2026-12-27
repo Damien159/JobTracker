@@ -56,7 +56,7 @@ function createApplication(User $user, array $attributes = [], string $company =
 {
     return Application::create(array_merge([
         'user_id' => $user->id,
-        'company_id' => Company::create(['name' => $company])->id,
+        'company_id' => Company::create(['user_id' => $user->id, 'name' => $company])->id,
         'job_title' => 'Entwickler',
         'application_date' => '2026-09-01',
         'application_type' => 'ausschreibung',
