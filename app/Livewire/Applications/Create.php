@@ -150,6 +150,7 @@ class Create extends Component
             ? Company::ownedBy(Auth::id())->findOrFail($this->selectedCompanyId)
             : (Company::ownedBy(Auth::id())->where('name', $this->companyName)->first()
                 ?? Company::create([
+                    'user_id' => Auth::id(),
                     'name' => $this->companyName,
                     'website' => $this->companyWebsite ?: null,
                 ]));
@@ -162,7 +163,7 @@ class Create extends Component
                 ? Contact::ownedBy(Auth::id())->where('company_id', $company->id)->find($this->selectedContactId)
                 : null;
 
-            $contact ??= new Contact(['company_id' => $company->id]);
+            $contact ??= new Contact(['user_id' => Auth::id(), 'company_id' => $company->id]);
 
             $contact->fill([
                 'name' => $this->contactName,
