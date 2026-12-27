@@ -106,7 +106,7 @@ class Import extends Component
         }
 
         $application = DB::transaction(function () use ($company) {
-            $company ??= Company::create(['name' => $this->companyName]);
+            $company ??= Company::create(['user_id' => Auth::id(), 'name' => $this->companyName]);
 
             $contact = null;
             if ($this->contactName !== '') {
@@ -115,6 +115,7 @@ class Import extends Component
                     ->where('name', $this->contactName)
                     ->first()
                     ?? Contact::create([
+                        'user_id' => Auth::id(),
                         'company_id' => $company->id,
                         'name' => $this->contactName,
                         'email' => $this->contactEmail ?: null,
