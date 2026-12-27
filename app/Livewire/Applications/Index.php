@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class Index extends Component
 {
@@ -39,6 +40,49 @@ class Index extends Component
             'status' => $newStatus,
             'changed_at' => now(),
         ]);
+    }
+
+    public function export(): StreamedResponse
+    {
+        $applications = $this->filteredApplications()->get();
+
+        return response()->streamDownload(function () use ($applications) {
+            $out = fopen('php://output', 'w');
+
+            if ($out === false) {
+                return;
+            }
+
+            fwrite($out, "\xEF\xBB\xBF"); // damit Excel Umlaute erkennt
+
+            $this->writeRow($out, ['Firma', 'Position', 'Status', 'Beworben am', 'Quelle', 'Kontakt', 'Tags']);
+
+            foreach ($applications as $application) {
+                $this->writeRow($out, [
+                    $application->company->name,
+                    $application->job_title,
+                    $application->statusHistories->first()->status ?? 'beworben',
+                    $application->application_date->format('d.m.Y'),
+                    $application->source,
+                    $application->contact->name ?? '',
+                    $application->tags ?? '',
+                ]);
+            }
+
+            fclose($out);
+        }, 'bewerbungen.csv', ['Content-Type' => 'text/csv']);
+    }
+
+    /**
+     * @param  resource  $out
+     * @param  array<int, string>  $row
+     */
+    private function writeRow($out, array $row): void
+    {
+        // Zellen dürfen in Excel nicht als Formel ausgeführt werden
+        $safe = array_map(fn (string $value) => preg_match('/^[=+\-@\t\r]/', $value) ? "'".$value : $value, $row);
+
+        fputcsv($out, $safe, ';', '"', '');
     }
 
     public function render(): View
