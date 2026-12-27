@@ -18,6 +18,8 @@ class Index extends Component
 
     public string $sortBy = 'date';
 
+    public string $sourceFilter = '';
+
     #[On('application-created')]
     public function refreshList(): void
     {
@@ -56,6 +58,7 @@ class Index extends Component
                         ->orWhereHas('company', fn ($q) => $q->where('name', 'like', '%'.$this->search.'%'));
                 });
             })
+            ->when($this->sourceFilter, fn ($q) => $q->where('source', $this->sourceFilter))
             ->when($this->statusFilter, function ($query) {
                 $query->whereHas('statusHistories', function ($q) {
                     $q->where('status', $this->statusFilter)
