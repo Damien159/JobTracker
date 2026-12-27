@@ -20,6 +20,8 @@ class Index extends Component
 
     public string $sourceFilter = '';
 
+    public string $period = '';
+
     #[On('application-created')]
     public function refreshList(): void
     {
@@ -59,6 +61,7 @@ class Index extends Component
                 });
             })
             ->when($this->sourceFilter, fn ($q) => $q->where('source', $this->sourceFilter))
+            ->when(in_array($this->period, ['30', '90', '365'], true), fn ($q) => $q->whereDate('application_date', '>=', now()->subDays((int) $this->period)))
             ->when($this->statusFilter, function ($query) {
                 $query->whereHas('statusHistories', function ($q) {
                     $q->where('status', $this->statusFilter)

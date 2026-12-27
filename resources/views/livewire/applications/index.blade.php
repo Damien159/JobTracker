@@ -28,6 +28,14 @@
                     <option value="sonstiges">Sonstiges</option>
                 </select>
 
+                <select wire:model.live="period"
+                    class="h-10 rounded-lg border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-sm px-3 focus:ring-2 focus:ring-brand-accent">
+                    <option value="">Gesamter Zeitraum</option>
+                    <option value="30">Letzte 30 Tage</option>
+                    <option value="90">Letzte 90 Tage</option>
+                    <option value="365">Letzte 12 Monate</option>
+                </select>
+
                 <select wire:model.live="sortBy"
                     class="h-10 rounded-lg border border-gray-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-sm px-3 focus:ring-2 focus:ring-brand-accent">
                     <option value="date">Neueste zuerst</option>
