@@ -10,13 +10,13 @@ class Company extends Model
 {
     protected $fillable = ['user_id', 'name', 'website', 'notes'];
 
-    // Nur Einträge, die in eigenen Bewerbungen vorkommen
+    // Nur eigene Einträge
     /**
      * @param  Builder<covariant static>  $query
      */
     public function scopeOwnedBy(Builder $query, int|string|null $userId): void
     {
-        $query->whereHas('applications', fn (Builder $q) => $q->where('user_id', $userId));
+        $query->where('user_id', $userId);
     }
 
     /**

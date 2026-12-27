@@ -10,8 +10,8 @@ use Livewire\Livewire;
 
 beforeEach(function () {
     $owner = User::factory()->create();
-    $company = Company::create(['name' => 'Geheimfirma']);
-    $this->contact = Contact::create(['company_id' => $company->id, 'name' => 'Maria Muster']);
+    $company = Company::create(['user_id' => $owner->id, 'name' => 'Geheimfirma']);
+    $this->contact = Contact::create(['user_id' => $owner->id, 'company_id' => $company->id, 'name' => 'Maria Muster']);
     createApplication($owner, ['company_id' => $company->id, 'contact_id' => $this->contact->id]);
 
     $this->actingAs(User::factory()->create());
