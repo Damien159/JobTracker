@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -27,6 +28,17 @@ class Application extends Model
         'application_date' => 'date',
         'desired_salary' => 'decimal:2',
     ];
+
+    /**
+     * Seit mehreren Tagen beworben und noch ohne Rückmeldung
+     *
+     * @param  Builder<covariant static>  $query
+     */
+    public function scopeAwaitingReply(Builder $query): void
+    {
+        $query->whereDate('application_date', '<=', now()->subDays(config()->integer('reminders.after_days')))
+            ->whereDoesntHave('statusHistories', fn (Builder $q) => $q->where('status', '!=', 'beworben'));
+    }
 
     protected static function booted(): void
     {
