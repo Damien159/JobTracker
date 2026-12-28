@@ -11,6 +11,14 @@ use Livewire\Component;
 
 class Dashboard extends Component
 {
+    public function toggleReminders(): void
+    {
+        $user = Auth::user();
+        abort_unless($user !== null, 403);
+
+        $user->forceFill(['reminder_emails' => ! $user->reminder_emails])->save();
+    }
+
     #[On('application-created')]
     public function refreshDashboard(): void
     {

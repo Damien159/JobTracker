@@ -32,6 +32,10 @@
         </div>
     @endif
 
+    <button type="button" wire:click="toggleReminders" class="text-sm text-brand-accent">
+        E-Mail-Erinnerungen {{ auth()->user()->reminder_emails ? 'ausschalten' : 'einschalten' }}
+    </button>
+
     {{-- Kennzahlen-Kacheln --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-5">
