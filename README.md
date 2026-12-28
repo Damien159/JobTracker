@@ -168,3 +168,15 @@ Führt Code-Stil (Pint), statische Analyse (PHPStan) und die Pest-Tests aus.
 - Pro Datei sind höchstens 10 MB erlaubt.
 - Firmen und Kontakte haben noch keine eigene `user_id`, die Trennung läuft über die Bewerbungen.
 - Die Dashboard-Charts aktualisieren sich erst nach einem Neuladen.
+
+## Erinnerungen
+
+Bewerbungen ohne Rückmeldung erscheinen nach 5 Tagen am Dashboard (`REMINDER_AFTER_DAYS`). Wer E-Mail-Erinnerungen dort einschaltet, bekommt jede Bewerbung einmal per Mail.
+
+Dafür in der `.env` einen Mailserver eintragen (`MAIL_*`) und den Scheduler starten:
+
+```bash
+php artisan schedule:work
+```
+
+Zum Testen: `php artisan applications:send-reminders`
