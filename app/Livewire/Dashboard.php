@@ -45,7 +45,14 @@ class Dashboard extends Component
             ->limit(5)
             ->get();
 
+        $awaitingReply = Application::where('user_id', Auth::id())
+            ->awaitingReply()
+            ->with('company')
+            ->oldest('application_date')
+            ->get();
+
         return view('livewire.dashboard', [
+            'awaitingReply' => $awaitingReply,
             'total' => $total,
             'statusCounts' => $statusCounts,
             'interviewRate' => $interviewRate,

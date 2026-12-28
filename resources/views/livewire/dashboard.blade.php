@@ -17,6 +17,21 @@
         </div>
     </div>
 
+    @if ($awaitingReply->isNotEmpty())
+        <div class="border border-amber-500/40 rounded-xl bg-amber-500/5 p-5">
+            <h2 class="font-semibold mb-2">Noch keine Rückmeldung</h2>
+            <ul class="space-y-1 text-sm">
+                @foreach ($awaitingReply as $waiting)
+                    <li>
+                        <a href="{{ route('applications.show', $waiting->id) }}" wire:navigate class="hover:text-brand-accent">
+                            {{ $waiting->company->name }}: {{ $waiting->job_title }} (seit {{ $waiting->application_date->format('d.m.Y') }})
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     {{-- Kennzahlen-Kacheln --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-5">
