@@ -11,12 +11,18 @@ use Illuminate\Support\Str;
 
 class CreateDemoAccount extends Command
 {
-    protected $signature = 'demo:create';
+    protected $signature = 'demo:create {--force : Auch in Produktion ausführen}';
 
     protected $description = 'Legt ein Demo-Konto mit erfundenen Bewerbungen an';
 
     public function handle(): int
     {
+        if (app()->isProduction() && ! $this->option('force')) {
+            $this->error('In Produktion nur mit --force.');
+
+            return self::FAILURE;
+        }
+
         $password = Str::password(16, symbols: false);
 
         $user = User::firstOrNew(['email' => 'demo@example.com']);
