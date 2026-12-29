@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Company;
 use App\Models\Contact;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -12,8 +13,8 @@ class ContactFactory extends Factory
     public function definition(): array
     {
         return [
-            'company_id' => \App\Models\Company::factory(),
-            'user_id' => fn (array $attributes) => \App\Models\Company::whereKey($attributes['company_id'])->value('user_id'),
+            'company_id' => Company::factory(),
+            'user_id' => fn (array $attributes) => Company::whereKey($attributes['company_id'])->value('user_id'),
             'name' => fake()->name(),
             'email' => fake()->safeEmail(),
         ];

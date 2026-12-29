@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Application;
+use App\Models\Company;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<Application> */
@@ -12,8 +13,8 @@ class ApplicationFactory extends Factory
     public function definition(): array
     {
         return [
-            'company_id' => \App\Models\Company::factory(),
-            'user_id' => fn (array $attributes) => \App\Models\Company::whereKey($attributes['company_id'])->value('user_id'),
+            'company_id' => Company::factory(),
+            'user_id' => fn (array $attributes) => Company::whereKey($attributes['company_id'])->value('user_id'),
             'job_title' => fake()->jobTitle(),
             'application_date' => fake()->dateTimeBetween('-6 months'),
             'application_type' => 'ausschreibung',
