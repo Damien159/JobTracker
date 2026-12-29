@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Company;
+use App\Models\Contact;
 use App\Models\User;
 use Database\Seeders\DemoDataSeeder;
 use Illuminate\Console\Command;
@@ -19,6 +21,11 @@ class CreateDemoAccount extends Command
 
         $user = User::firstOrNew(['email' => 'demo@example.com']);
         $user->forceFill(['name' => 'Demo', 'password' => $password, 'email_verified_at' => now()])->save();
+
+        // Nur die Daten des Demo-Kontos werden ersetzt
+        $user->applications()->get()->each->delete();
+        Contact::ownedBy($user->id)->delete();
+        Company::ownedBy($user->id)->delete();
 
         (new DemoDataSeeder)->seedFor($user);
 
