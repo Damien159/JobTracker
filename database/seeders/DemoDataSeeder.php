@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Application;
 use App\Models\Company;
+use App\Models\Contact;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -26,10 +27,17 @@ class DemoDataSeeder extends Seeder
         foreach (self::APPLICATIONS as [$name, $title, $daysAgo, $status, $source]) {
             $company = Company::create(['user_id' => $user->id, 'name' => $name]);
             $appliedAt = now()->subDays($daysAgo);
+            $contact = Contact::create([
+                'user_id' => $user->id,
+                'company_id' => $company->id,
+                'name' => 'Recruiting '.$name,
+                'email' => 'jobs@example.com',
+            ]);
 
             $application = Application::create([
                 'user_id' => $user->id,
                 'company_id' => $company->id,
+                'contact_id' => $contact->id,
                 'job_title' => $title,
                 'application_date' => $appliedAt,
                 'application_type' => 'ausschreibung',
