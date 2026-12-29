@@ -3,12 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Contact extends Model
 {
+    /** @use HasFactory<\Database\Factories\ContactFactory> */
+    use HasFactory;
+
     protected $fillable = ['user_id', 'company_id', 'name', 'email', 'phone', 'position'];
 
     // Nur eigene Einträge
