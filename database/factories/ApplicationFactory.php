@@ -20,4 +20,11 @@ class ApplicationFactory extends Factory
             'source' => fake()->randomElement(['linkedin', 'firmenwebsite', 'karriereportal', 'empfehlung', 'sonstiges']),
         ];
     }
+
+    public function withStatus(string $status): static
+    {
+        return $this->afterCreating(function (Application $application) use ($status) {
+            $application->statusHistories()->create(['status' => $status, 'changed_at' => now()]);
+        });
+    }
 }
