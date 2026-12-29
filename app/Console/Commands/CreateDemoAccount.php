@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\User;
+use Database\Seeders\DemoDataSeeder;
+use Illuminate\Console\Command;
+use Illuminate\Support\Str;
+
+class CreateDemoAccount extends Command
+{
+    protected $signature = 'demo:create';
+
+    protected $description = 'Legt ein Demo-Konto mit erfundenen Bewerbungen an';
+
+    public function handle(): int
+    {
+        $password = Str::password(16, symbols: false);
+
+        $user = User::firstOrNew(['email' => 'demo@example.com']);
+        $user->forceFill(['name' => 'Demo', 'password' => $password, 'email_verified_at' => now()])->save();
+
+        (new DemoDataSeeder)->seedFor($user);
+
+        $this->info('Login: demo@example.com');
+        $this->info('Passwort: '.$password);
+
+        return self::SUCCESS;
+    }
+}
