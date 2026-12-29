@@ -180,3 +180,11 @@ php artisan schedule:work
 ```
 
 Zum Testen: `php artisan applications:send-reminders`
+
+## Demo-Daten
+
+```bash
+php artisan demo:create
+```
+
+Legt das Konto `demo@example.com` mit acht erfundenen Bewerbungen an und zeigt das Passwort an. Ein erneuter Aufruf setzt die Demo-Daten zurück.
