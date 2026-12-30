@@ -84,6 +84,8 @@ Der Export in der Übersicht übernimmt Suche, Filter und Sortierung der Liste. 
 - Bewerbungen und Downloads sind an den angemeldeten Benutzer gebunden.
 - Die Texterkennung läuft lokal, es werden keine Dokumente an externe Dienste geschickt.
 - Beim Löschen einer Bewerbung werden auch ihre Dateien entfernt.
+- Firmen und Kontakte gehören einem Benutzer und sind für andere nicht sichtbar.
+- Im CSV-Export werden Formeln entschärft, damit Excel sie nicht ausführt.
 
 ## Ordner-Import
 
@@ -105,6 +107,8 @@ Der Export in der Übersicht übernimmt Suche, Filter und Sortierung der Liste. 
 - Bewerbungen und Downloads sind an den angemeldeten Benutzer gebunden.
 - Die Texterkennung läuft lokal, es werden keine Dokumente an externe Dienste geschickt.
 - Beim Löschen einer Bewerbung werden auch ihre Dateien entfernt.
+- Firmen und Kontakte gehören einem Benutzer und sind für andere nicht sichtbar.
+- Im CSV-Export werden Formeln entschärft, damit Excel sie nicht ausführt.
 
 ## Design
 
