@@ -189,6 +189,8 @@ Führt Code-Stil (Pint), statische Analyse (PHPStan) und die Pest-Tests aus.
 - Alte `.doc`-Dateien und gescannte PDFs werden angehängt, aber nicht gelesen.
 - Pro Datei sind höchstens 10 MB erlaubt.
 - Die Dashboard-Charts aktualisieren sich erst nach einem Neuladen.
+- Pro Import wird ein Ordner verarbeitet.
+- E-Mail-Erinnerungen brauchen einen laufenden Scheduler und eine bestätigte E-Mail-Adresse.
 
 
 ## Upload-Limits
@@ -219,6 +221,8 @@ Führt Code-Stil (Pint), statische Analyse (PHPStan) und die Pest-Tests aus.
 - Alte `.doc`-Dateien und gescannte PDFs werden angehängt, aber nicht gelesen.
 - Pro Datei sind höchstens 10 MB erlaubt.
 - Die Dashboard-Charts aktualisieren sich erst nach einem Neuladen.
+- Pro Import wird ein Ordner verarbeitet.
+- E-Mail-Erinnerungen brauchen einen laufenden Scheduler und eine bestätigte E-Mail-Adresse.
 
 
 Nach einem Update einer bestehenden Installation zuerst die Datenbank sichern, dann:
