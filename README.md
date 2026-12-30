@@ -74,6 +74,10 @@ Unter „Ordner importieren“ lässt sich ein Bewerbungsordner in den Browser z
 
 Die Dateiart wird am Dateinamen erkannt (`Lebenslauf`, `CV`, `Motivation`, `Anschreiben`). Vor dem Speichern lassen sich alle Werte prüfen und korrigieren.
 
+## CSV-Export
+
+Der Export in der Übersicht übernimmt Suche, Filter und Sortierung der Liste. Die Datei nutzt Semikolon als Trennzeichen und öffnet sich direkt in Excel.
+
 ## Datenschutz und Sicherheit
 
 - Unterlagen werden auf dem privaten Laravel-Disk gespeichert, nicht im öffentlichen Verzeichnis.
@@ -90,6 +94,10 @@ Unter „Ordner importieren“ lässt sich ein Bewerbungsordner in den Browser z
 - **Lebenslauf:** dient als Vergleich, damit eigene Kontaktdaten nicht als Ansprechpartner übernommen werden.
 
 Die Dateiart wird am Dateinamen erkannt (`Lebenslauf`, `CV`, `Motivation`, `Anschreiben`). Vor dem Speichern lassen sich alle Werte prüfen und korrigieren.
+
+## CSV-Export
+
+Der Export in der Übersicht übernimmt Suche, Filter und Sortierung der Liste. Die Datei nutzt Semikolon als Trennzeichen und öffnet sich direkt in Excel.
 
 ## Datenschutz und Sicherheit
 
