@@ -210,6 +210,13 @@ Führt Code-Stil (Pint), statische Analyse (PHPStan) und die Pest-Tests aus.
 - Firmen und Kontakte haben noch keine eigene `user_id`, die Trennung läuft über die Bewerbungen.
 - Die Dashboard-Charts aktualisieren sich erst nach einem Neuladen.
 
+
+Nach einem Update einer bestehenden Installation zuerst die Datenbank sichern, dann:
+
+```bash
+php artisan migrate
+```
+
 ## Erinnerungen
 
 Bewerbungen ohne Rückmeldung erscheinen nach 5 Tagen am Dashboard (`REMINDER_AFTER_DAYS`). Wer E-Mail-Erinnerungen dort einschaltet, bekommt jede Bewerbung einmal per Mail.
