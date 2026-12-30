@@ -27,8 +27,8 @@ Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verlie
 ## Aktueller Stand
 
 **Datenmodell (fertig):**
-- `companies` – Firmen
-- `contacts` – Ansprechpartner (je Firma)
+- `companies` – Firmen (je Benutzer)
+- `contacts` – Ansprechpartner (je Firma und Benutzer)
 - `applications` – Bewerbungen (Position, Datum, Gehaltswunsch, Bewerbungsart, Quelle, u. a.)
 - `application_status_histories` – Verlauf der Bewerbungsstatus (aktueller Status ergibt sich aus dem neuesten Eintrag)
 - `application_documents` – Lebenslauf, Anschreiben und sonstige Unterlagen zu einer Bewerbung
