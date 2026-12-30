@@ -48,9 +48,11 @@ Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verlie
 - [x] Import eines Bewerbungsordners per Drag-and-drop
 - [x] Filter nach Quelle und Zeitraum
 - [x] CSV-Export der gefilterten Liste
+- [x] Nachfass-Erinnerungen am Dashboard und per E-Mail
 - [x] Import eines Bewerbungsordners per Drag-and-drop
 - [x] Filter nach Quelle und Zeitraum
 - [x] CSV-Export der gefilterten Liste
+- [x] Nachfass-Erinnerungen am Dashboard und per E-Mail
 
 ## Geplant
 
