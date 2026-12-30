@@ -170,6 +170,12 @@ upload_max_filesize = 12M
 post_max_size = 64M
 ```
 
+## Fehlerbehebung
+
+- **Upload schlägt fehl:** Upload-Limits in der `php.ini` prüfen und PHP neu starten.
+- **Neue Styles fehlen:** `npm run build` ausführen.
+- **Keine E-Mails:** Mit `MAIL_MAILER=log` landen sie nur in `storage/logs/laravel.log`.
+
 ## Tests
 
 ```bash
@@ -194,6 +200,12 @@ Für den Ordner-Import reichen die Standardwerte von PHP nicht aus. In der `php.
 upload_max_filesize = 12M
 post_max_size = 64M
 ```
+
+## Fehlerbehebung
+
+- **Upload schlägt fehl:** Upload-Limits in der `php.ini` prüfen und PHP neu starten.
+- **Neue Styles fehlen:** `npm run build` ausführen.
+- **Keine E-Mails:** Mit `MAIL_MAILER=log` landen sie nur in `storage/logs/laravel.log`.
 
 ## Tests
 
