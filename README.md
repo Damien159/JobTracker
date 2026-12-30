@@ -117,12 +117,32 @@ Eigenes Farbsystem statt Standard-Palette:
 - `#474747` – sekundäre Fläche/Text
 - `#FD105E` – Akzentfarbe (Buttons, Links, Fokus-Zustände)
 
+## Projektstruktur
+
+| Ordner | Inhalt |
+| --- | --- |
+| `app/Livewire` | Seiten und Formulare |
+| `app/Services` | Ordnername, Textauslese und Motivationsschreiben |
+| `app/Models` | Eloquent-Modelle |
+| `app/Console/Commands` | Erinnerungen und Demo-Konto |
+| `tests/Feature` | Pest-Tests |
+
 ## Voraussetzungen
 
 - PHP 8.4 oder neuer mit den Erweiterungen `zip`, `mbstring` und dem passenden PDO-Treiber
 - Composer 2
 - Node.js 22
 - MySQL oder SQLite
+
+## Projektstruktur
+
+| Ordner | Inhalt |
+| --- | --- |
+| `app/Livewire` | Seiten und Formulare |
+| `app/Services` | Ordnername, Textauslese und Motivationsschreiben |
+| `app/Models` | Eloquent-Modelle |
+| `app/Console/Commands` | Erinnerungen und Demo-Konto |
+| `tests/Feature` | Pest-Tests |
 
 ## Voraussetzungen
 
