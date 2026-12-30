@@ -188,7 +188,6 @@ Führt Code-Stil (Pint), statische Analyse (PHPStan) und die Pest-Tests aus.
 
 - Alte `.doc`-Dateien und gescannte PDFs werden angehängt, aber nicht gelesen.
 - Pro Datei sind höchstens 10 MB erlaubt.
-- Firmen und Kontakte haben noch keine eigene `user_id`, die Trennung läuft über die Bewerbungen.
 - Die Dashboard-Charts aktualisieren sich erst nach einem Neuladen.
 
 
@@ -219,7 +218,6 @@ Führt Code-Stil (Pint), statische Analyse (PHPStan) und die Pest-Tests aus.
 
 - Alte `.doc`-Dateien und gescannte PDFs werden angehängt, aber nicht gelesen.
 - Pro Datei sind höchstens 10 MB erlaubt.
-- Firmen und Kontakte haben noch keine eigene `user_id`, die Trennung läuft über die Bewerbungen.
 - Die Dashboard-Charts aktualisieren sich erst nach einem Neuladen.
 
 
