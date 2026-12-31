@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Applications;
 
+use App\Enums\ApplicationStatus;
 use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
 use Illuminate\Contracts\View\View;
@@ -31,7 +32,7 @@ class Index extends Component
 
     public function updateStatus(int $applicationId, string $newStatus): void
     {
-        abort_unless(in_array($newStatus, ['beworben', 'interview', 'zusage', 'absage'], true), 422);
+        abort_unless(ApplicationStatus::tryFrom($newStatus) !== null, 422);
 
         $application = Application::where('user_id', Auth::id())->findOrFail($applicationId);
 

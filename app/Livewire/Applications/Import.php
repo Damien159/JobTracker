@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Applications;
 
+use App\Enums\ApplicationStatus;
+use App\Enums\DocumentType;
 use App\Models\Application;
 use App\Models\Company;
 use App\Models\Contact;
@@ -84,11 +86,11 @@ class Import extends Component
             'companyName' => ['required', 'string', 'max:255'],
             'jobTitle' => ['required', 'string', 'max:255'],
             'applicationDate' => ['required', 'date'],
-            'status' => ['required', 'in:beworben,interview,zusage,absage'],
+            'status' => ['required', ApplicationStatus::rule()],
             'contactName' => ['nullable', 'string', 'max:255'],
             'contactEmail' => ['nullable', 'email', 'max:255'],
             'contactPhone' => ['nullable', 'string', 'max:255'],
-            'types.*' => ['in:lebenslauf,anschreiben,sonstiges'],
+            'types.*' => [DocumentType::rule()],
         ]);
 
         $company = Company::ownedBy(Auth::id())->where('name', $this->companyName)->first();

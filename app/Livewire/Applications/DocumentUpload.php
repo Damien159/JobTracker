@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Applications;
 
+use App\Enums\DocumentType;
 use App\Models\Application;
 use App\Models\ApplicationDocument;
 use Illuminate\Contracts\View\View;
@@ -24,7 +25,7 @@ class DocumentUpload extends Component
     {
         $this->validate([
             'file' => ['required', 'file', 'mimes:pdf,doc,docx', 'max:10240'],
-            'type' => ['required', 'in:lebenslauf,anschreiben,sonstiges'],
+            'type' => ['required', DocumentType::rule()],
         ]);
 
         $path = $this->file->store('application-documents/'.$this->application->id, 'local');

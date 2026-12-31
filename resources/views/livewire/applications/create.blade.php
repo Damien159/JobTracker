@@ -14,7 +14,7 @@
                 @if (count($companySuggestions) > 0)
                     <ul class="absolute z-10 w-full bg-white border rounded-lg mt-1 shadow-lg">
                         @foreach ($companySuggestions as $suggestion)
-                            <li wire:click="selectCompany({{ $suggestion['id'] }}, {{ Js::from($suggestion['name']) }})"
+                            <li wire:click="selectCompany({{ $suggestion['id'] }})"
                                 class="px-3 py-2 hover:bg-gray-100 cursor-pointer">
                                 {{ $suggestion['name'] }}
                             </li>
