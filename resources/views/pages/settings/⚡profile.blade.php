@@ -99,9 +99,7 @@ new #[Title('Profile settings')] class extends Component {
                         </flux:text>
 
                         @if (session('status') === 'verification-link-sent')
-                            <flux:text class="mt-2 font-medium !dark:text-green-400 !text-green-600">
-                                {{ __('A new verification link has been sent to your email address.') }}
-                            </flux:text>
+                            <x-auth-session-status class="mt-3" :status="__('A new verification link has been sent to your email address.')" />
                         @endif
                     </div>
                 @endif

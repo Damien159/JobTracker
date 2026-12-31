@@ -40,6 +40,11 @@
     --color-accent: #d6004f;
     --color-accent-content: #c2004a;
     --color-accent-foreground: #ffffff;
+
+    /* Gefahr: ein dunkleres, vom Magenta klar unterscheidbares Rot;
+       weißer Text auf #C62828 erreicht 5,6:1 (Flux nutzt sonst ein Rot mit 3,8:1) */
+    --color-red-500: #c62828;
+    --color-red-600: #a91f1f;
 }
 
 /* Semantische Flächen und Texte, je nach Modus */
