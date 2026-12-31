@@ -22,12 +22,26 @@ class DocumentUpload extends Component
 
     public string $type = 'lebenslauf';
 
-    public function saveDocument(): void
+    /**
+     * @return array<string, array<int, mixed>>
+     */
+    protected function rules(): array
     {
-        $this->validate([
+        return [
             'file' => ['required', 'file', 'mimes:pdf,doc,docx', 'max:10240'],
             'type' => ['required', DocumentType::rule()],
-        ]);
+        ];
+    }
+
+    // Falscher Typ oder zu groß soll sofort nach der Auswahl auffallen, nicht erst beim Hochladen.
+    public function updatedFile(): void
+    {
+        $this->validateOnly('file');
+    }
+
+    public function saveDocument(): void
+    {
+        $this->validate();
 
         $path = $this->file->store('application-documents/'.$this->application->id, 'local');
 

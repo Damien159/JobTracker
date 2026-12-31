@@ -46,11 +46,22 @@
             </flux:select>
 
             <div>
-                <label for="document-file-{{ $application->id }}" class="mb-2 block text-sm font-medium text-ink">Datei</label>
-                <input id="document-file-{{ $application->id }}" type="file" wire:model="file" wire:key="file-input-{{ $application->id }}"
-                    accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                    class="block w-full text-sm text-muted file:me-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-sunken file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink file:ring-1 file:ring-line hover:file:bg-zinc-200 dark:hover:file:bg-zinc-700">
-                <p wire:loading wire:target="file" class="mt-2 text-sm text-muted" role="status">Datei wird hochgeladen …</p>
+                <span class="mb-2 block text-sm font-medium text-ink" aria-hidden="true">Datei</span>
+                {{-- Eigene Schaltfläche statt der nativen: dort wird „Keine Datei ausgewählt“ in schmalen Spalten abgeschnitten --}}
+                <label for="document-file-{{ $application->id }}"
+                    class="flex cursor-pointer items-center gap-3 rounded-lg border border-line bg-sunken px-3 py-2.5 text-sm hover:border-zinc-400 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-accent dark:hover:border-zinc-500">
+                    <flux:icon name="paper-clip" variant="micro" class="shrink-0 text-muted" />
+                    <span class="sr-only">Datei:</span>
+                    <span @class(['min-w-0 flex-1 truncate', 'font-medium text-ink' => $file, 'text-muted' => ! $file])>
+                        {{ $file ? $file->getClientOriginalName() : 'Datei auswählen' }}
+                    </span>
+                    @if ($file)
+                        <span class="shrink-0 text-muted">{{ \Illuminate\Support\Number::fileSize($file->getSize()) }}</span>
+                    @endif
+                    <input id="document-file-{{ $application->id }}" type="file" wire:model="file" class="sr-only"
+                        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                </label>
+                <p wire:loading wire:target="file" class="mt-2 text-sm text-muted" role="status">Datei wird übertragen …</p>
                 @error('file')
                     <p class="mt-2 text-sm font-medium text-red-600 dark:text-red-400" role="alert">{{ $message }}</p>
                 @enderror
