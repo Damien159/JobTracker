@@ -1,5 +1,12 @@
-<div class="max-w-2xl mx-auto p-6 space-y-6">
-    <h1 class="text-2xl font-bold">Ordner importieren</h1>
+<x-page title="Ordner importieren" width="max-w-3xl"
+    description="Zieh einen Bewerbungsordner hierher. JobTracker liest Firma, Datum und Status aus dem Ordnernamen, Position und Ansprechperson aus dem Anschreiben.">
+    <x-slot:before>
+        <a href="{{ route('applications.index') }}" wire:navigate
+            class="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
+            <flux:icon name="arrow-left" variant="micro" class="size-4" />
+            Bewerbungen
+        </a>
+    </x-slot:before>
 
     <div x-data="{
             over: false,
@@ -9,7 +16,7 @@
                 this.over = false;
                 const entry = event.dataTransfer.items[0]?.webkitGetAsEntry();
                 if (!entry || !entry.isDirectory) {
-                    this.message = 'Bitte einen Ordner hineinziehen.';
+                    this.message = 'Bitte einen Ordner hineinziehen, keine einzelne Datei.';
                     return;
                 }
                 const reader = entry.createReader();
@@ -32,7 +39,7 @@
             upload(folder, files) {
                 const documents = files.filter(f => /\.(pdf|docx?)$/i.test(f.name));
                 if (!documents.length) {
-                    this.message = 'Keine PDF- oder Word-Dateien gefunden.';
+                    this.message = 'Im Ordner liegen keine PDF- oder Word-Dateien.';
                     return;
                 }
                 this.message = '';
@@ -40,62 +47,78 @@
                 $wire.set('folderName', folder, false);
                 $wire.uploadMultiple('files', documents,
                     () => { this.busy = false; $wire.analyze(); },
-                    () => { this.busy = false; this.message = 'Upload fehlgeschlagen.'; },
+                    () => { this.busy = false; this.message = 'Upload fehlgeschlagen. Prüfe, ob jede Datei kleiner als 10 MB ist.'; },
                 );
             },
         }"
         @dragover.prevent="over = true" @dragleave="over = false" @drop.prevent="drop($event)"
-        :class="over ? 'border-brand-accent' : 'border-gray-300 dark:border-neutral-700'"
-        class="border-2 border-dashed rounded-xl p-10 text-center">
-        <p class="mb-3">Bewerbungsordner hierher ziehen</p>
-        <label class="text-brand-accent text-sm cursor-pointer">
-            oder Ordner auswählen
+        :class="over ? 'border-brand-accent bg-brand-accent/5' : 'border-line'"
+        class="rounded-xl border-2 border-dashed bg-surface px-6 py-12 text-center transition-colors">
+        <flux:icon name="folder-arrow-down" class="mx-auto size-10 text-muted" />
+        <p class="mt-4 text-base font-medium text-ink">Bewerbungsordner hierher ziehen</p>
+        <p class="mt-1 text-sm text-muted">z. B. „Alpenbyte GmbH 01.09.2026 Interview“ mit Lebenslauf und Anschreiben</p>
+
+        <label class="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-zinc-800/5 px-4 py-2.5 text-sm font-medium text-ink ring-1 ring-line hover:bg-zinc-800/10 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-accent dark:bg-white/5 dark:hover:bg-white/10">
+            <flux:icon name="folder-open" variant="micro" class="size-4" />
+            Ordner auswählen
             <input type="file" webkitdirectory multiple class="sr-only" @change="pick($event)">
         </label>
-        <p x-show="busy" x-cloak class="text-sm text-gray-500 mt-3">Wird hochgeladen...</p>
-        <p x-show="message" x-text="message" x-cloak class="text-sm text-red-600 mt-3"></p>
+
+        <p x-show="busy" x-cloak role="status" class="mt-4 text-sm text-muted">Dateien werden hochgeladen …</p>
+        <p wire:loading wire:target="analyze" role="status" class="mt-4 text-sm text-muted">Unterlagen werden gelesen …</p>
+        <p x-show="message" x-text="message" x-cloak role="alert" class="mt-4 text-sm font-medium text-red-600 dark:text-red-400"></p>
     </div>
 
-    @foreach ($errors->all() as $error)
-        <p class="text-red-600 text-sm">{{ $error }}</p>
-    @endforeach
+    @if ($errors->any() && ! $analyzed)
+        <div role="alert" class="mt-4 space-y-1 text-sm font-medium text-red-600 dark:text-red-400">
+            @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
 
     @if ($analyzed)
-        <form wire:submit="save" class="space-y-4">
-            <p class="text-sm text-gray-500">Ordner „{{ $folderName }}“ gelesen. Bitte alle Felder prüfen.</p>
+        <form wire:submit="save" class="panel mt-8 space-y-8 p-5 sm:p-7" novalidate>
+            <div>
+                <h2 class="text-base font-semibold text-ink">Werte prüfen</h2>
+                <p class="mt-1 text-sm text-muted">Aus „{{ $folderName }}“ gelesen. Korrigiere, was nicht stimmt, und speichere dann.</p>
+            </div>
 
-            @foreach (['companyName' => 'Firma', 'jobTitle' => 'Jobtitel', 'applicationDate' => 'Bewerbungsdatum', 'contactName' => 'Ansprechperson', 'contactEmail' => 'E-Mail', 'contactPhone' => 'Telefon'] as $field => $label)
-                <label class="block text-sm font-medium" wire:key="field-{{ $field }}">
-                    {{ $label }}
-                    <input type="{{ $field === 'applicationDate' ? 'date' : 'text' }}" wire:model="{{ $field }}"
-                        class="mt-1 w-full rounded-lg border-gray-300">
-                </label>
-            @endforeach
+            <div class="grid gap-5 sm:grid-cols-2">
+                <flux:input wire:model="companyName" label="Firma" required />
+                <flux:input wire:model="jobTitle" label="Position" required
+                    :description="$jobTitle === '' ? 'Im Anschreiben stand keine Zeile „Bewerbung als …“.' : null" />
+                <flux:input wire:model="applicationDate" type="date" label="Bewerbungsdatum" required />
+                <flux:select wire:model="status" label="Status">
+                    @foreach (\App\Enums\ApplicationStatus::options() as $value => $label)
+                        <flux:select.option :value="$value">{{ $label }}</flux:select.option>
+                    @endforeach
+                </flux:select>
+                <flux:input wire:model="contactName" label="Ansprechperson" />
+                <flux:input wire:model="contactEmail" type="email" label="E-Mail" />
+                <flux:input wire:model="contactPhone" type="tel" label="Telefon" />
+            </div>
 
-            <label class="block text-sm font-medium">
-                Status
-                <select wire:model="status" class="mt-1 w-full rounded-lg border-gray-300">
-                    <option value="beworben">Beworben</option>
-                    <option value="interview">Interview</option>
-                    <option value="zusage">Zusage</option>
-                    <option value="absage">Absage</option>
-                </select>
-            </label>
+            <fieldset>
+                <legend class="text-sm font-semibold text-ink">Dateien</legend>
+                <ul class="mt-3 divide-y divide-line rounded-lg border border-line">
+                    @foreach ($files as $index => $file)
+                        <li wire:key="file-{{ $index }}" class="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                            <span class="min-w-0 truncate text-sm text-ink">{{ $file->getClientOriginalName() }}</span>
+                            <label for="import-type-{{ $index }}" class="sr-only">Dokumenttyp für {{ $file->getClientOriginalName() }}</label>
+                            <select id="import-type-{{ $index }}" wire:model="types.{{ $index }}" class="field h-9 w-40">
+                                @foreach (\App\Enums\DocumentType::options() as $value => $label)
+                                    <option value="{{ $value }}">{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </li>
+                    @endforeach
+                </ul>
+            </fieldset>
 
-            @foreach ($files as $index => $file)
-                <div class="flex items-center justify-between gap-3 text-sm" wire:key="file-{{ $index }}">
-                    <span>{{ $file->getClientOriginalName() }}</span>
-                    <select wire:model="types.{{ $index }}" class="rounded-lg border-gray-300 text-sm">
-                        <option value="lebenslauf">Lebenslauf</option>
-                        <option value="anschreiben">Anschreiben</option>
-                        <option value="sonstiges">Sonstiges</option>
-                    </select>
-                </div>
-            @endforeach
-
-            <button type="submit" wire:loading.attr="disabled" class="bg-brand-accent text-white px-4 py-2 rounded-lg">
-                Bewerbung speichern
-            </button>
+            <div class="flex justify-end border-t border-line pt-6">
+                <flux:button type="submit" variant="primary">Bewerbung speichern</flux:button>
+            </div>
         </form>
     @endif
-</div>
+</x-page>
