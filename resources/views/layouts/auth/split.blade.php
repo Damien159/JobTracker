@@ -5,57 +5,59 @@
     @include('partials.head')
 </head>
 
-<body class="min-h-screen bg-white antialiased dark:bg-linear-to-b dark:from-neutral-900 dark:to-neutral-800">
-    <div
-        class="relative grid h-dvh flex-col items-center justify-center px-8 sm:px-0 lg:max-w-none lg:grid-cols-2 lg:px-0">
-        <div
-            class="bg-muted relative hidden h-full flex-col p-10 text-white lg:flex dark:border-e dark:border-neutral-800">
-            <img src="{{ asset('images/pexels-anna-belousova-130658517-10325490.jpg') }}" alt=""
-                class="absolute inset-0 h-full w-full object-cover" />
-            <div class="absolute inset-0 bg-brand-dark/75"></div>
-            <a href="{{ route('home') }}" class="relative z-20 flex items-center gap-3" wire:navigate>
-                <flux:icon name="briefcase" class="size-9 text-brand-accent shrink-0" />
-                <span class="text-2xl font-bold tracking-tight">
-                    <span class="text-brand-accent">Job</span><span class="text-white">Tracker</span>
-                </span>
-            </a>
+<body class="min-h-screen bg-page antialiased">
+    <div class="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        {{-- Markenfläche: zeigt, was JobTracker tut, an einem Beispielverlauf --}}
+        <aside class="relative hidden flex-col justify-between overflow-hidden bg-zinc-950 p-10 text-zinc-100 lg:flex xl:p-14"
+            aria-label="Über JobTracker">
+            <x-app-logo href="{{ route('home') }}" class="[&_.text-ink]:text-white" />
 
-            <div class="relative z-20 mt-auto space-y-6">
-                <div class="space-y-2">
-                    <flux:heading size="xl">{{ __('Behalte den Überblick über deine Karriere.') }}</flux:heading>
-                    <p class="text-blue-100">
-                        {{ __('Verwalte all deine Bewerbungen an einem Ort. Nie mehr den Überblick verlieren.') }}</p>
-                </div>
+            <div class="max-w-md">
+                <p class="text-3xl leading-tight font-semibold tracking-tight text-balance text-white xl:text-4xl">
+                    Wissen, wo jede Bewerbung steht.
+                </p>
+                <p class="mt-4 text-base text-zinc-300">
+                    Status, Ansprechpersonen und Unterlagen an einem Ort. JobTracker erinnert dich, wenn eine Antwort ausbleibt.
+                </p>
 
-                <ul class="space-y-3 text-sm text-blue-100">
-                    <li class="flex items-center gap-2">
-                        <flux:icon name="check-circle" class="size-4 shrink-0" />
-                        {{ __('Bewerbungen zentral verwalten') }}
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <flux:icon name="check-circle" class="size-4 shrink-0" />
-                        {{ __('Termine & Erinnerungen im Blick') }}
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <flux:icon name="check-circle" class="size-4 shrink-0" />
-                        {{ __('Statistiken zu deinem Bewerbungserfolg') }}
-                    </li>
-                </ul>
+                <figure class="mt-10 rounded-xl border border-white/10 bg-white/[0.04] p-6">
+                    <figcaption class="flex items-baseline justify-between gap-4">
+                        <span class="font-medium text-white">Junior Web Developer</span>
+                        <span class="text-sm text-zinc-400">Alpenbyte GmbH</span>
+                    </figcaption>
+                    <ol class="mt-5 space-y-4 border-s border-white/15 ps-5 text-sm">
+                        <li class="relative" data-status="beworben">
+                            <span class="status-dot absolute top-1.5 -start-[1.5625rem] ring-4 ring-zinc-950" aria-hidden="true"></span>
+                            <span class="text-white">Beworben</span> <span class="text-zinc-400">am 2. Dezember</span>
+                        </li>
+                        <li class="relative" data-status="interview">
+                            <span class="status-dot absolute top-1.5 -start-[1.5625rem] ring-4 ring-zinc-950" aria-hidden="true"></span>
+                            <span class="text-white">Interview</span> <span class="text-zinc-400">am 9. Dezember</span>
+                        </li>
+                        <li class="relative" data-status="zusage">
+                            <span class="status-dot absolute top-1.5 -start-[1.5625rem] ring-4 ring-zinc-950" aria-hidden="true"></span>
+                            <span class="text-white">Zusage</span> <span class="text-zinc-400">am 16. Dezember</span>
+                        </li>
+                    </ol>
+                </figure>
             </div>
-        </div>
-        <div class="w-full lg:p-8">
-            <div class="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
-                <a href="{{ route('home') }}" class="z-20 flex flex-col items-center gap-2 font-medium lg:hidden"
-                    wire:navigate>
-                    <span class="flex h-9 w-9 items-center justify-center rounded-md">
-                        <x-app-logo-icon class="size-9 fill-current text-black dark:text-white" />
-                    </span>
 
-                    <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
-                </a>
+            <ul class="grid gap-2 text-sm text-zinc-300">
+                <li>Bewerbungen anlegen oder ganze Bewerbungsordner importieren</li>
+                <li>Nachfassen, wenn nach {{ config('reminders.after_days') }} Tagen keine Antwort kam</li>
+                <li>Daten bleiben in deinem Konto, Unterlagen werden privat gespeichert</li>
+            </ul>
+        </aside>
+
+        <main id="main" class="flex flex-col px-6 py-10 sm:px-10">
+            <div class="lg:hidden">
+                <x-app-logo href="{{ route('home') }}" />
+            </div>
+
+            <div class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
                 {{ $slot }}
             </div>
-        </div>
+        </main>
     </div>
 
     @persist('toast')
