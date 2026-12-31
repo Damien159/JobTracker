@@ -46,7 +46,7 @@ Die festen Werte (Status, Quelle, Bewerbungsart, Dokumenttyp) sind als Enums in 
 - Jede Aktion wird mit einer kurzen Meldung bestätigt (gespeichert, Status geändert, gelöscht, hochgeladen)
 - Löschen nur nach Bestätigung, die die betroffene Bewerbung nennt
 - Nachfass-Erinnerungen am Dashboard und auf Wunsch per E-Mail
-- Oberfläche auf Deutsch (`APP_LOCALE=de`)
+- Oberfläche auf Deutsch (`APP_LOCALE=de`), auch die Fehlerseiten (404, 419 „Sitzung abgelaufen“, 500 und weitere)
 
 ## Ordner-Import
 
