@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
+import { google } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
@@ -13,7 +13,11 @@ export default defineConfig({
             ],
             refresh: true,
             fonts: [
-                bunny('Schibsted Grotesk', {
+                // Die Schriftdateien werden beim Build geladen und selbst ausgeliefert;
+                // der Browser fragt keinen Google-Server an. Google liefert nur WOFF2,
+                // Bunny zusätzlich WOFF als eigene @font-face-Regeln, die der Browser
+                // dann statt der vorgeladenen WOFF2-Dateien nachlädt.
+                google('Schibsted Grotesk', {
                     weights: [400, 500, 600, 700],
                     variable: '--font-brand',
                     // Nur die Schnitte vorladen, die über der Falz sichtbar sind
