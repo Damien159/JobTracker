@@ -59,6 +59,7 @@ trait ApplicationForm
     public function updatedCompanyName(): void
     {
         $this->selectedCompanyId = null; // vorherige Auswahl verwerfen, falls der Name geändert wird
+        $this->resetValidation('companyName');
 
         if (mb_strlen($this->companyName) < 2) {
             $this->companySuggestions = [];
