@@ -38,11 +38,8 @@
         {{-- Filter --}}
         <form role="search" class="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))]"
             wire:submit.prevent>
-            <div class="relative col-span-2 lg:col-span-1">
-                <label for="filter-search" class="sr-only">Suchen</label>
-                <flux:icon name="magnifying-glass" class="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-                <input id="filter-search" type="search" wire:model.live.debounce.300ms="search"
-                    placeholder="Firma oder Position suchen" class="field ps-9" autocomplete="off">
+            <div class="col-span-2 lg:col-span-1">
+                <x-search-field id="filter-search" placeholder="Firma oder Position suchen" wire:model.live.debounce.300ms="search" />
             </div>
 
             <div>

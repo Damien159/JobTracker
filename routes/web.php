@@ -3,7 +3,10 @@
 use App\Livewire\Applications\Import;
 use App\Livewire\Applications\Index;
 use App\Livewire\Applications\Show;
+use App\Livewire\Companies;
+use App\Livewire\Contacts;
 use App\Livewire\Dashboard;
+use App\Livewire\Documents;
 use App\Models\ApplicationDocument;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +20,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/applications', Index::class)->name('applications.index');
     Route::get('/applications/import', Import::class)->name('applications.import');
     Route::get('/applications/{applicationId}', Show::class)->name('applications.show');
+    Route::get('/companies', Companies\Index::class)->name('companies.index');
+    Route::get('/contacts', Contacts\Index::class)->name('contacts.index');
+    Route::get('/documents', Documents\Index::class)->name('documents.index');
 });
 
 Route::get('/documents/{document}/download', function (ApplicationDocument $document) {

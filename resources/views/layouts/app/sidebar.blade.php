@@ -27,6 +27,21 @@
                 :current="request()->routeIs('applications.*')" wire:navigate>
                 Bewerbungen
             </flux:sidebar.item>
+
+            <flux:sidebar.item icon="building-office-2" :href="route('companies.index')"
+                :current="request()->routeIs('companies.*')" wire:navigate>
+                Unternehmen
+            </flux:sidebar.item>
+
+            <flux:sidebar.item icon="user-group" :href="route('contacts.index')"
+                :current="request()->routeIs('contacts.*')" wire:navigate>
+                Kontakte
+            </flux:sidebar.item>
+
+            <flux:sidebar.item icon="document-text" :href="route('documents.index')"
+                :current="request()->routeIs('documents.index')" wire:navigate>
+                Unterlagen
+            </flux:sidebar.item>
         </flux:sidebar.nav>
 
         <flux:spacer />
