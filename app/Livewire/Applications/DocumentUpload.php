@@ -5,6 +5,7 @@ namespace App\Livewire\Applications;
 use App\Enums\DocumentType;
 use App\Models\Application;
 use App\Models\ApplicationDocument;
+use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
@@ -42,6 +43,7 @@ class DocumentUpload extends Component
 
         $this->reset('file');
         $this->dispatch('document-uploaded');
+        Flux::toast(text: 'Dokument hochgeladen.', variant: 'success');
     }
 
     public function delete(int $documentId): void
@@ -52,6 +54,7 @@ class DocumentUpload extends Component
         $document->delete();
 
         $this->dispatch('document-uploaded');
+        Flux::toast(text: 'Dokument gelöscht.', variant: 'success');
     }
 
     public function render(): View

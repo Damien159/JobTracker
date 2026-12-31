@@ -5,6 +5,7 @@ namespace App\Livewire\Applications;
 use App\Enums\ApplicationStatus;
 use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
+use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,14 @@ class Index extends Component
 
     public string $period = '';
 
+    public function mount(): void
+    {
+        // Rückmeldung nach einer Weiterleitung, z. B. nach dem Löschen auf der Detailseite
+        if (session()->has('toast')) {
+            Flux::toast(text: (string) session('toast'), variant: 'success');
+        }
+    }
+
     #[On('application-created')]
     public function refreshList(): void
     {
@@ -41,6 +50,8 @@ class Index extends Component
             'status' => $newStatus,
             'changed_at' => now(),
         ]);
+
+        Flux::toast(text: 'Status auf „'.ApplicationStatus::labelFor($newStatus).'“ gesetzt.', variant: 'success');
     }
 
     public function export(): StreamedResponse
@@ -98,7 +109,7 @@ class Index extends Component
     {
         return Application::query()
             ->where('applications.user_id', Auth::id())
-            ->with(['company', 'statusHistories'])
+            ->with(['company', 'contact', 'statusHistories'])
             ->when($this->search, function ($query) {
                 $query->where(function ($q) {
                     $q->where('job_title', 'like', '%'.$this->search.'%')

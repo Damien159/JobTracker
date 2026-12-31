@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
+use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
@@ -17,6 +18,8 @@ class Dashboard extends Component
         abort_unless($user !== null, 403);
 
         $user->forceFill(['reminder_emails' => ! $user->reminder_emails])->save();
+
+        Flux::toast(text: $user->reminder_emails ? 'E-Mail-Erinnerungen eingeschaltet.' : 'E-Mail-Erinnerungen ausgeschaltet.', variant: 'success');
     }
 
     #[On('application-created')]

@@ -39,6 +39,7 @@ class Create extends Component
         $this->mount(); // Datum wieder auf heute setzen
         $this->dispatch('application-created'); // Übersicht und Liste neu laden
         Flux::modals()->close();
+        Flux::toast(text: 'Bewerbung gespeichert.', variant: 'success');
     }
 
     public function render(): View

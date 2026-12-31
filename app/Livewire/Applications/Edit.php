@@ -70,6 +70,7 @@ class Edit extends Component
 
         $this->dispatch('application-updated');
         Flux::modals()->close();
+        Flux::toast(text: 'Änderungen gespeichert.', variant: 'success');
     }
 
     public function render(): View

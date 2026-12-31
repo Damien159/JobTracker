@@ -31,7 +31,7 @@ class Show extends Component
     {
         $this->application->delete();
 
-        session()->flash('success', 'Bewerbung wurde gelöscht.');
+        session()->flash('toast', 'Bewerbung gelöscht.');
         $this->redirect(route('applications.index'), navigate: true);
     }
 
