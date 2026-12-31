@@ -33,10 +33,10 @@
                         <span aria-hidden="true"
                             class="inline-flex h-10 w-9 shrink-0 items-center justify-center rounded-md bg-sunken text-[0.625rem] font-bold text-muted ring-1 ring-line">{{ mb_strtoupper(pathinfo($document->original_filename, PATHINFO_EXTENSION)) }}</span>
                         <div class="min-w-0 flex-1">
-                            <a href="{{ route('documents.download', $document->id) }}" class="block truncate text-sm font-medium text-ink hover:text-accent-ink">
+                            <a href="{{ route('documents.download', $document->id) }}" class="block truncate text-sm/6 font-medium text-ink hover:text-accent-ink">
                                 {{ $document->original_filename }}
                             </a>
-                            <p class="truncate text-sm text-muted">
+                            <p class="truncate text-sm/6 text-muted">
                                 {{ \App\Enums\DocumentType::labelFor($document->type) }} für
                                 <a href="{{ route('applications.show', $application->id) }}" wire:navigate class="hover:text-ink hover:underline">{{ $application->job_title }} bei {{ $application->company->name }}</a>
                             </p>

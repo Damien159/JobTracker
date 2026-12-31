@@ -29,7 +29,7 @@
     --color-zinc-200: #e4e4e6;
     --color-zinc-300: #d0d0d3;
     --color-zinc-400: #a3a3a6;
-    --color-zinc-500: #737376;
+    --color-zinc-500: #6b6b6e; /* 4,9:1 auf #f4f4f5, für Flux-Navigationstexte */
     --color-zinc-600: #5a5a5d;
     --color-zinc-700: #474747;
     --color-zinc-800: #3a3a3a;
