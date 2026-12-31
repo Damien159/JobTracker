@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Applications;
 
+use App\Enums\ApplicationSource;
 use App\Enums\ApplicationStatus;
 use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
@@ -11,21 +12,38 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 #[Title('Bewerbungen')]
 class Index extends Component
 {
+    // Filter stehen in der URL, damit "Zurück" von der Detailseite sie behält
+    #[Url(as: 'q', except: '')]
     public string $search = '';
 
+    #[Url(as: 'status', except: '')]
     public string $statusFilter = '';
 
+    #[Url(as: 'sort', except: 'date')]
     public string $sortBy = 'date';
 
+    #[Url(as: 'quelle', except: '')]
     public string $sourceFilter = '';
 
+    #[Url(as: 'zeitraum', except: '')]
     public string $period = '';
+
+    public function resetFilters(): void
+    {
+        $this->reset('search', 'statusFilter', 'sourceFilter', 'period');
+    }
+
+    public function hasFilters(): bool
+    {
+        return $this->search !== '' || $this->statusFilter !== '' || $this->sourceFilter !== '' || $this->period !== '';
+    }
 
     public function mount(): void
     {
@@ -75,9 +93,9 @@ class Index extends Component
                 $this->writeRow($out, [
                     $application->company->name,
                     $application->job_title,
-                    $application->statusHistories->first()->status ?? 'beworben',
+                    ApplicationStatus::labelFor($application->statusHistories->first()->status ?? 'beworben'),
                     $application->application_date->format('d.m.Y'),
-                    $application->source,
+                    ApplicationSource::labelFor($application->source),
                     $application->contact->name ?? '',
                     $application->tags ?? '',
                 ]);
@@ -103,6 +121,7 @@ class Index extends Component
     {
         return view('livewire.applications.index', [
             'applications' => $this->filteredApplications()->get(),
+            'hasAny' => Application::where('user_id', Auth::id())->exists(),
         ]);
     }
 
