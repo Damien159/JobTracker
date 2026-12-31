@@ -2,40 +2,216 @@
 @import '../../vendor/livewire/flux/dist/flux.css';
 
 @source '../views';
+@source '../../app/Enums';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * JobTracker-Designsystem
+ *
+ * Markenfarben (README): Graphit #333333, Schiefer #474747, Magenta #FD105E.
+ * Graphit und Schiefer tragen die dunkle Oberfläche, Magenta markiert Aktionen,
+ * Fokus und Zusagen. Für Text auf und in Magenta gibt es kontraststarke Varianten.
+ */
 @theme {
+    --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+
     --color-brand-dark: #333333;
     --color-brand-gray: #474747;
     --color-brand-accent: #fd105e;
 
-    /* Accent global auf Magenta setzen — gilt als Light-Mode-Standard */
-    --color-accent: var(--color-brand-accent);
-    --color-accent-content: #ffffff;
+    /* Flux-Grautöne auf die neutrale Graphit-Skala der Marke abbilden */
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f4f4f5;
+    --color-zinc-200: #e4e4e6;
+    --color-zinc-300: #d0d0d3;
+    --color-zinc-400: #a3a3a6;
+    --color-zinc-500: #737376;
+    --color-zinc-600: #5a5a5d;
+    --color-zinc-700: #474747;
+    --color-zinc-800: #3a3a3a;
+    --color-zinc-900: #333333;
+    --color-zinc-950: #2b2b2b;
+
+    /* Buttons: weißer Text auf #D6004F erreicht 5,3:1 (auf #FD105E nur 3,9:1) */
+    --color-accent: #d6004f;
+    --color-accent-content: #c2004a;
     --color-accent-foreground: #ffffff;
 }
 
+/* Semantische Flächen und Texte, je nach Modus */
+@theme inline {
+    --color-page: var(--jt-page);
+    --color-surface: var(--jt-surface);
+    --color-sunken: var(--jt-sunken);
+    --color-line: var(--jt-line);
+    --color-ink: var(--jt-ink);
+    --color-muted: var(--jt-muted);
+    --color-accent-ink: var(--jt-accent-ink);
+}
+
 @layer theme {
+    :root {
+        --jt-page: #f4f4f5;
+        --jt-surface: #ffffff;
+        --jt-sunken: #fafafa;
+        --jt-line: #e4e4e6;
+        --jt-ink: #333333;
+        --jt-muted: #5f5f62;
+        --jt-accent-ink: #c2004a;
+    }
+
     .dark {
-        /* Im Dark Mode bleibt Magenta der Akzent, nur der Kontrast-Text bleibt weiß */
-        --color-accent: var(--color-brand-accent);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-white);
+        --jt-page: #333333;
+        --jt-surface: #3a3a3a;
+        --jt-sunken: #2f2f2f;
+        --jt-line: #474747;
+        --jt-ink: #f4f4f5;
+        --jt-muted: #b4b4b7;
+        --jt-accent-ink: #ff7aa3;
+
+        --color-accent: #d6004f;
+        --color-accent-content: #ff7aa3;
+        --color-accent-foreground: #ffffff;
     }
 }
 
 @layer base {
-
     *,
     ::after,
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
+        border-color: var(--jt-line, currentColor);
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        @apply bg-page text-ink antialiased;
+        font-feature-settings: 'kern', 'liga';
+    }
+
+    /* Ein sichtbarer Fokus für alles, was mit der Tastatur erreichbar ist */
+    :focus-visible {
+        outline: 2px solid var(--color-brand-accent);
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background: color-mix(in oklab, var(--color-brand-accent) 28%, transparent);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    /* Zahlen in Tabellen und Kennzahlen stehen bündig untereinander */
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Statusfarben: [data-status] setzt die Variablen, Komponenten lesen sie */
+    [data-status] {
+        --st-solid: #8a9bb8;
+        --st-fg: #3f4d66;
+        --st-bg: #e9edf4;
+    }
+
+    [data-status='interview'] {
+        --st-solid: #f2b441;
+        --st-fg: #7a4d00;
+        --st-bg: #fdf1d8;
+    }
+
+    [data-status='zusage'] {
+        --st-solid: #fd105e;
+        --st-fg: #c2004a;
+        --st-bg: #ffe4ee;
+    }
+
+    [data-status='absage'] {
+        --st-solid: #8c8c8f;
+        --st-fg: #555558;
+        --st-bg: #ededee;
+    }
+
+    .dark [data-status] {
+        --st-fg: #b9c6dd;
+        --st-bg: color-mix(in oklab, #8a9bb8 22%, transparent);
+    }
+
+    .dark [data-status='interview'] {
+        --st-fg: #f6c768;
+        --st-bg: color-mix(in oklab, #f2b441 20%, transparent);
+    }
+
+    .dark [data-status='zusage'] {
+        --st-fg: #ff8fb2;
+        --st-bg: color-mix(in oklab, #fd105e 24%, transparent);
+    }
+
+    .dark [data-status='absage'] {
+        --st-solid: #7d7d80;
+        --st-fg: #c4c4c7;
+        --st-bg: color-mix(in oklab, #8c8c8f 22%, transparent);
+    }
+
+    .status-pill {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap;
+        color: var(--st-fg);
+        background: var(--st-bg);
+    }
+
+    .status-dot {
+        @apply inline-block size-2 shrink-0 rounded-full;
+        background: var(--st-solid);
+    }
+
+    /* Status-Auswahl in der Liste: sieht aus wie die Statusmarke, ist aber ein echtes <select> */
+    .status-select {
+        @apply cursor-pointer appearance-none rounded-full border-0 py-1 ps-3 pe-7 text-xs font-medium;
+        color: var(--st-fg);
+        background-color: var(--st-bg);
+    }
+
+    .status-select option {
+        color: var(--jt-ink);
+        background: var(--jt-surface);
+    }
+
+    /* Flächen: Panels gruppieren Inhalte, nicht jede Zeile bekommt eine Karte */
+    .panel {
+        @apply rounded-xl border border-line bg-surface;
+    }
+
+    /* Native Eingabefelder (Filter), passend zu den Flux-Feldern */
+    .field {
+        @apply h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink shadow-xs;
+    }
+
+    .field::placeholder {
+        color: var(--jt-muted);
+    }
+
+    select.field {
+        @apply appearance-none pe-9;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23888'%3E%3Cpath fill-rule='evenodd' d='M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z' clip-rule='evenodd'/%3E%3C/svg%3E");
+        background-position: right 0.6rem center;
+        background-repeat: no-repeat;
+        background-size: 1rem;
+    }
+
+    .link {
+        @apply font-medium text-accent-ink underline-offset-4 hover:underline;
     }
 }
 
@@ -44,15 +220,16 @@
 }
 
 [data-flux-label] {
-    @apply  !mb-0 !leading-tight;
+    @apply !mb-0 !leading-tight;
 }
 
-input:focus[data-flux-control],
-textarea:focus[data-flux-control],
-select:focus[data-flux-control] {
-    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
-
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */

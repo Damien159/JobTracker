@@ -13,8 +13,11 @@ export default defineConfig({
             ],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
+                bunny('Schibsted Grotesk', {
+                    weights: [400, 500, 600, 700],
+                    variable: '--font-brand',
+                    // Nur die Schnitte vorladen, die über der Falz sichtbar sind
+                    preload: [{ weight: 400 }, { weight: 600 }],
                 }),
             ],
         }),

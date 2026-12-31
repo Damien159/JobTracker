@@ -3,6 +3,7 @@
 namespace App\Livewire\Applications;
 
 use App\Models\Application;
+use App\Models\Company;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
@@ -37,6 +38,10 @@ class Show extends Component
 
     public function render(): View
     {
-        return view('livewire.applications.show');
+        /** @var Company $company */
+        $company = $this->application->company;
+
+        return view('livewire.applications.show')
+            ->title($this->application->job_title.' bei '.$company->name);
     }
 }

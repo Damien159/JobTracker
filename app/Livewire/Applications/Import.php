@@ -13,10 +13,12 @@ use App\Services\FolderNameParser;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
 
+#[Title('Ordner importieren')]
 class Import extends Component
 {
     use WithFileUploads;

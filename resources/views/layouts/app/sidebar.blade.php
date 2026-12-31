@@ -5,86 +5,62 @@
     @include('partials.head')
 </head>
 
-<body class="min-h-screen bg-white dark:bg-zinc-800">
-    <flux:sidebar sticky collapsible="mobile"
-        class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+<body class="min-h-screen bg-page">
+    <a href="#main"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink focus:shadow-lg">
+        Zum Inhalt springen
+    </a>
+
+    <flux:sidebar sticky collapsible="mobile" class="border-e border-line bg-surface dark:bg-zinc-950">
         <flux:sidebar.header>
             <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
             <flux:sidebar.collapse class="lg:hidden" />
         </flux:sidebar.header>
 
-        <flux:sidebar.nav>
-            <flux:sidebar.group :heading="__('Platform')" class="grid">
-                <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
-                    wire:navigate>
-                    {{ __('Dashboard') }}
-                </flux:sidebar.item>
+        <flux:sidebar.nav aria-label="Hauptnavigation">
+            <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
+                wire:navigate>
+                {{ __('Dashboard') }}
+            </flux:sidebar.item>
 
-                <flux:sidebar.item icon="briefcase" :href="route('applications.index')"
-                    :current="request()->routeIs('applications.*')" wire:navigate>
-                    {{ __('Bewerbungen') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="briefcase" :href="route('applications.index')"
-                    :current="request()->routeIs('applications.*')" wire:navigate>
-                    {{ __('Kalender') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="briefcase" :href="route('applications.index')"
-                    :current="request()->routeIs('applications.*')" wire:navigate>
-                    {{ __('Unternehmen') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="briefcase" :href="route('applications.index')"
-                    :current="request()->routeIs('applications.*')" wire:navigate>
-                    {{ __('Kontakte') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="briefcase" :href="route('applications.index')"
-                    :current="request()->routeIs('applications.*')" wire:navigate>
-                    {{ __('Dokumente') }}
-                </flux:sidebar.item>
-
-            </flux:sidebar.group>
+            <flux:sidebar.item icon="briefcase" :href="route('applications.index')"
+                :current="request()->routeIs('applications.*')" wire:navigate>
+                Bewerbungen
+            </flux:sidebar.item>
         </flux:sidebar.nav>
 
         <flux:spacer />
 
-        
-
         <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
     </flux:sidebar>
 
-    <!-- Mobile User Menu -->
-    <flux:header class="lg:hidden">
+    {{-- Kopfzeile auf kleinen Bildschirmen --}}
+    <flux:header class="border-b border-line bg-surface lg:hidden dark:bg-zinc-950">
         <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
+
+        <x-app-logo href="{{ route('dashboard') }}" class="ms-2" wire:navigate />
 
         <flux:spacer />
 
         <flux:dropdown position="top" align="end">
-            <flux:profile :initials="auth()->user()->initials()" icon-trailing="chevron-down" />
+            <flux:profile :initials="auth()->user()->initials()" icon-trailing="chevron-down"
+                aria-label="Konto von {{ auth()->user()->name }}" />
 
             <flux:menu>
-                <flux:menu.radio.group>
-                    <div class="p-0 text-sm font-normal">
-                        <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
-                            <flux:avatar :name="auth()->user()->name" :initials="auth()->user()->initials()" />
+                <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
+                    <flux:avatar :name="auth()->user()->name" :initials="auth()->user()->initials()" />
 
-                            <div class="grid flex-1 text-start text-sm leading-tight">
-                                <flux:heading class="truncate">{{ auth()->user()->name }}</flux:heading>
-                                <flux:text class="truncate">{{ auth()->user()->email }}</flux:text>
-                            </div>
-                        </div>
+                    <div class="grid flex-1 text-start text-sm leading-tight">
+                        <flux:heading class="truncate">{{ auth()->user()->name }}</flux:heading>
+                        <flux:text class="truncate">{{ auth()->user()->email }}</flux:text>
                     </div>
-                </flux:menu.radio.group>
+                </div>
 
                 <flux:menu.separator />
 
-                <flux:menu.radio.group>
-                    <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
-                        {{ __('Settings') }}
-                    </flux:menu.item>
-                </flux:menu.radio.group>
+                <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
+                    {{ __('Settings') }}
+                </flux:menu.item>
 
                 <flux:menu.separator />
 

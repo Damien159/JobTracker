@@ -2,18 +2,10 @@
     'sidebar' => false,
 ])
 
-@if($sidebar)
-    <a href="{{ route('dashboard') }}" wire:navigate {{ $attributes }} class="flex items-center gap-2 py-2">
-        <flux:icon name="briefcase" class="size-7 text-brand-accent shrink-0" />
-        <span class="text-xl font-bold tracking-tight">
-            <span class="text-brand-accent">Job</span><span class="text-white">Tracker</span>
-        </span>
-    </a>
-@else
-    <a href="{{ route('dashboard') }}" wire:navigate {{ $attributes }} class="flex items-center gap-3">
-        <flux:icon name="briefcase" class="size-9 text-brand-accent shrink-0" />
-        <span class="text-2xl font-bold tracking-tight">
-            <span class="text-brand-accent">Job</span><span class="text-white">Tracker</span>
-        </span>
-    </a>
-@endif
+{{-- Wortmarke: "Job" in Magenta, "Tracker" in der Textfarbe des Modus --}}
+<a {{ $attributes->merge(['href' => route('dashboard')])->class(['flex items-center gap-2 rounded-md', 'py-2' => $sidebar]) }}>
+    <flux:icon name="briefcase" variant="solid" @class(['shrink-0 text-brand-accent', 'size-6' => $sidebar, 'size-6 sm:size-7' => ! $sidebar]) />
+    <span @class(['font-bold tracking-tight', 'text-lg' => $sidebar, 'text-lg sm:text-xl' => ! $sidebar])>
+        <span class="text-brand-accent">Job</span><span class="text-ink">Tracker</span>
+    </span>
+</a>

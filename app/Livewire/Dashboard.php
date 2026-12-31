@@ -8,8 +8,10 @@ use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 
+#[Title('Übersicht')]
 class Dashboard extends Component
 {
     public function toggleReminders(): void
