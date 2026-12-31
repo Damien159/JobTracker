@@ -1,0 +1,121 @@
+<?php
+
+return [
+
+    /*
+    | Deutsche Validierungsmeldungen. Fehlende Regeln fallen auf Englisch zurück
+    | (APP_FALLBACK_LOCALE). Die Formulierungen sagen, was zu tun ist.
+    */
+
+    'accepted' => ':Attribute muss akzeptiert werden.',
+    'active_url' => ':Attribute muss eine gültige URL sein.',
+    'after' => ':Attribute muss nach dem :date liegen.',
+    'after_or_equal' => ':Attribute darf nicht vor dem :date liegen.',
+    'alpha' => ':Attribute darf nur Buchstaben enthalten.',
+    'alpha_dash' => ':Attribute darf nur Buchstaben, Zahlen, Binde- und Unterstriche enthalten.',
+    'alpha_num' => ':Attribute darf nur Buchstaben und Zahlen enthalten.',
+    'array' => ':Attribute muss eine Liste sein.',
+    'before' => ':Attribute muss vor dem :date liegen.',
+    'before_or_equal' => ':Attribute darf nicht nach dem :date liegen.',
+    'between' => [
+        'array' => ':Attribute muss zwischen :min und :max Einträge haben.',
+        'file' => ':Attribute muss zwischen :min und :max Kilobyte groß sein.',
+        'numeric' => ':Attribute muss zwischen :min und :max liegen.',
+        'string' => ':Attribute muss zwischen :min und :max Zeichen lang sein.',
+    ],
+    'boolean' => ':Attribute muss ja oder nein sein.',
+    'confirmed' => 'Die Bestätigung von :attribute stimmt nicht überein.',
+    'current_password' => 'Das Passwort ist falsch.',
+    'date' => ':Attribute muss ein gültiges Datum sein.',
+    'date_format' => ':Attribute muss das Format :format haben.',
+    'different' => ':Attribute und :other müssen sich unterscheiden.',
+    'digits' => ':Attribute muss :digits Ziffern haben.',
+    'digits_between' => ':Attribute muss zwischen :min und :max Ziffern haben.',
+    'email' => ':Attribute muss eine gültige E-Mail-Adresse sein.',
+    'ends_with' => ':Attribute muss mit einem der folgenden Werte enden: :values.',
+    'exists' => 'Die Auswahl für :attribute ist ungültig.',
+    'file' => ':Attribute muss eine Datei sein.',
+    'filled' => ':Attribute darf nicht leer sein.',
+    'gt' => [
+        'numeric' => ':Attribute muss größer als :value sein.',
+        'string' => ':Attribute muss länger als :value Zeichen sein.',
+    ],
+    'image' => ':Attribute muss ein Bild sein.',
+    'in' => 'Die Auswahl für :attribute ist ungültig.',
+    'integer' => ':Attribute muss eine ganze Zahl sein.',
+    'lowercase' => ':Attribute darf nur Kleinbuchstaben enthalten.',
+    'max' => [
+        'array' => ':Attribute darf höchstens :max Einträge haben.',
+        'file' => ':Attribute darf höchstens :max Kilobyte groß sein.',
+        'numeric' => ':Attribute darf höchstens :max sein.',
+        'string' => ':Attribute darf höchstens :max Zeichen lang sein.',
+    ],
+    'mimes' => ':Attribute muss eine Datei vom Typ :values sein.',
+    'mimetypes' => ':Attribute muss eine Datei vom Typ :values sein.',
+    'min' => [
+        'array' => ':Attribute braucht mindestens :min Einträge.',
+        'file' => ':Attribute muss mindestens :min Kilobyte groß sein.',
+        'numeric' => ':Attribute muss mindestens :min sein.',
+        'string' => ':Attribute muss mindestens :min Zeichen lang sein.',
+    ],
+    'numeric' => ':Attribute muss eine Zahl sein.',
+    'password' => [
+        'letters' => ':Attribute muss mindestens einen Buchstaben enthalten.',
+        'mixed' => ':Attribute muss Groß- und Kleinbuchstaben enthalten.',
+        'numbers' => ':Attribute muss mindestens eine Zahl enthalten.',
+        'symbols' => ':Attribute muss mindestens ein Sonderzeichen enthalten.',
+        'uncompromised' => 'Dieses Passwort ist in einem Datenleck aufgetaucht. Bitte wähle ein anderes.',
+    ],
+    'regex' => ':Attribute hat ein ungültiges Format.',
+    'required' => ':Attribute fehlt.',
+    'required_if' => ':Attribute fehlt.',
+    'required_with' => ':Attribute fehlt.',
+    'same' => ':Attribute und :other müssen übereinstimmen.',
+    'size' => [
+        'array' => ':Attribute muss genau :size Einträge haben.',
+        'file' => ':Attribute muss :size Kilobyte groß sein.',
+        'numeric' => ':Attribute muss :size sein.',
+        'string' => ':Attribute muss genau :size Zeichen lang sein.',
+    ],
+    'string' => ':Attribute muss Text sein.',
+    'unique' => ':Attribute ist bereits vergeben.',
+    'uploaded' => ':Attribute konnte nicht hochgeladen werden. Die Datei ist vermutlich zu groß.',
+    'url' => ':Attribute muss eine gültige URL sein, z. B. https://firma.at/jobs.',
+
+    'custom' => [],
+
+    'attributes' => [
+        // Bewerbungsformular
+        'companyName' => 'Firma',
+        'companyWebsite' => 'Website',
+        'jobTitle' => 'Position',
+        'applicationDate' => 'Bewerbungsdatum',
+        'jobPostingUrl' => 'Link zur Ausschreibung',
+        'desiredSalary' => 'Gehaltswunsch',
+        'applicationType' => 'Bewerbungsart',
+        'source' => 'Quelle',
+        'notes' => 'Notizen',
+        'tags' => 'Tags',
+        'status' => 'Status',
+        'contactName' => 'Name der Ansprechperson',
+        'contactEmail' => 'E-Mail der Ansprechperson',
+        'contactPhone' => 'Telefon',
+        'contactPosition' => 'Funktion',
+        // Unterlagen und Import
+        'file' => 'Datei',
+        'files' => 'Dateien',
+        'files.*' => 'Datei',
+        'type' => 'Dokumenttyp',
+        'types.*' => 'Dokumenttyp',
+        'folderName' => 'Ordnername',
+        // Konto
+        'name' => 'Name',
+        'email' => 'E-Mail-Adresse',
+        'password' => 'Passwort',
+        'current_password' => 'Aktuelles Passwort',
+        'password_confirmation' => 'Passwortbestätigung',
+        'code' => 'Code',
+        'recovery_code' => 'Wiederherstellungscode',
+    ],
+
+];
