@@ -4,29 +4,29 @@
     die wenigen noch offenen lokalen Schritte sicher aus.
 
 .DESCRIPTION
-    Teil A  - BEREITS AUSGEFÜHRT (Abschnitte 1 bis 15)
+    Teil A  - BEREITS AUSGEFÜHRT (Abschnitte 1 bis 16)
               Jede Änderung ist schon als Git-Commit im Repository. Das Skript führt sie
               NICHT erneut aus. Es prüft nur, dass
                 - der Commit existiert und Teil des aktuellen Branches ist,
                 - Betreff und geänderte Dateien dem dokumentierten Stand entsprechen,
                 - ein kennzeichnender Inhalt in der aktuellen Datei noch vorhanden ist.
 
-    Teil B  - NOCH AUSZUFÜHREN (Abschnitte 16 bis 18)
+    Teil B  - NOCH AUSZUFÜHREN (Abschnitte 17 bis 19)
               Lokale Schritte, die nicht in Git gehören:
-                16. .env: APP_LOCALE=en -> de und APP_NAME=Laravel -> JobTracker
+                17. .env: APP_LOCALE=en -> de und APP_NAME=Laravel -> JobTracker
                     (nur mit -Apply, mit Sicherungskopie, nur bei exakt erwartetem Inhalt)
-                17. Konfigurations-Cache leeren (nur mit -Apply)
-                18. Produktions-Build der Assets (nur mit -Build)
+                18. Konfigurations-Cache leeren (nur mit -Apply)
+                19. Produktions-Build der Assets (nur mit -Build)
               Optional: Tests, Pint und PHPStan (mit -RunChecks).
 
     Ohne Schalter ändert das Skript nichts. Es prüft und zeigt an, was zu tun wäre.
     Bei einem unerwarteten Zustand bricht es mit einer Meldung ab.
 
 .PARAMETER Apply
-    Führt die Schritte 16 und 17 aus (.env anpassen, config:clear).
+    Führt die Schritte 17 und 18 aus (.env anpassen, config:clear).
 
 .PARAMETER Build
-    Führt "npm run build" aus (Schritt 18).
+    Führt "npm run build" aus (Schritt 19).
 
 .PARAMETER RunChecks
     Führt Pest, Pint (nur Prüfung) und PHPStan aus und bricht bei einem Fehler ab.
@@ -331,6 +331,20 @@ Assert-Commit -Hash '67baf9a' -Subject 'Rewrite the README for the current app' 
     @{ Path = 'README.md'; Text = 'Chart.js'; Absent = $true }
 )
 
+Write-Section '16' 'Deutsche Fehlerseiten'
+Write-Info 'Eigene Seiten für 401, 403, 404, 419, 429, 500 und 503 statt der englischen Standardseiten;'
+Write-Info 'ohne Vite, Livewire und Datenbank, damit sie auch bei Ausfällen funktionieren.'
+Assert-Commit -Hash '1f8d88c' -Subject "Add German error pages in the product's look" -Files @(
+    'resources/views/components/error-page.blade.php',
+    'resources/views/errors/401.blade.php', 'resources/views/errors/403.blade.php',
+    'resources/views/errors/404.blade.php', 'resources/views/errors/419.blade.php',
+    'resources/views/errors/429.blade.php', 'resources/views/errors/500.blade.php',
+    'resources/views/errors/503.blade.php', 'tests/Feature/ErrorPagesTest.php'
+) -Markers @(
+    @{ Path = 'resources/views/errors/419.blade.php'; Text = 'Sitzung abgelaufen' },
+    @{ Path = 'resources/views/components/error-page.blade.php'; Text = '<html lang="de">' }
+)
+
 # ===========================================================================
 # TEIL B - NOCH AUSZUFÜHREN
 # ===========================================================================
@@ -338,7 +352,7 @@ Assert-Commit -Hash '67baf9a' -Subject 'Rewrite the README for the current app' 
 Write-Host ''
 Write-Host 'TEIL B - NOCH AUSZUFÜHRENDE LOKALE SCHRITTE' -ForegroundColor Magenta
 
-Write-Section '16' 'Lokale .env auf Deutsch und JobTracker umstellen'
+Write-Section '17' 'Lokale .env auf Deutsch und JobTracker umstellen'
 $envPath = Join-Path $root '.env'
 $envChanged = $false
 if (-not (Test-Path -LiteralPath $envPath)) {
@@ -396,7 +410,7 @@ if (-not (Test-Path -LiteralPath $envPath)) {
     }
 }
 
-Write-Section '17' 'Konfigurations-Cache leeren'
+Write-Section '18' 'Konfigurations-Cache leeren'
 if (-not $Apply) {
     Write-Info 'Übersprungen (nur mit -Apply). Nötig, damit eine geänderte .env sofort gilt.'
 } else {
@@ -405,7 +419,7 @@ if (-not $Apply) {
     Write-Ok ('Konfigurations-Cache geleert' + $(if ($envChanged) { ', neue .env-Werte gelten' } else { '' }))
 }
 
-Write-Section '18' 'Produktions-Build der Assets'
+Write-Section '19' 'Produktions-Build der Assets'
 if (-not $Build) {
     Write-Info 'Übersprungen (nur mit -Build). Mit laufendem "composer run dev" ist kein Build nötig.'
 } else {
@@ -418,7 +432,7 @@ if (-not $Build) {
 }
 
 if ($RunChecks) {
-    Write-Section '19' 'Tests und statische Prüfungen'
+    Write-Section '20' 'Tests und statische Prüfungen'
     & php artisan test --compact
     if ($LASTEXITCODE -ne 0) { Stop-Script 'Pest-Tests sind fehlgeschlagen.' }
     Write-Ok 'Pest-Tests bestanden'
