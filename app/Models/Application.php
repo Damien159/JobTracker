@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ApplicationStatus;
 use Database\Factories\ApplicationFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -95,5 +96,14 @@ class Application extends Model
     public function currentStatus(): ?string
     {
         return $this->statusHistories()->first()?->status;
+    }
+
+    /** Neuen Status im Verlauf festhalten; der neueste Eintrag ist der aktuelle Status */
+    public function recordStatus(ApplicationStatus $status): ApplicationStatusHistory
+    {
+        return $this->statusHistories()->create([
+            'status' => $status->value,
+            'changed_at' => now(),
+        ]);
     }
 }

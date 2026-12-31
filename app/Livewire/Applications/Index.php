@@ -5,7 +5,6 @@ namespace App\Livewire\Applications;
 use App\Enums\ApplicationSource;
 use App\Enums\ApplicationStatus;
 use App\Models\Application;
-use App\Models\ApplicationStatusHistory;
 use Flux\Flux;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -61,17 +60,14 @@ class Index extends Component
 
     public function updateStatus(int $applicationId, string $newStatus): void
     {
-        abort_unless(ApplicationStatus::tryFrom($newStatus) !== null, 422);
+        $status = ApplicationStatus::tryFrom($newStatus);
+        abort_if($status === null, 422);
 
+        /** @var Application $application */
         $application = Application::where('user_id', Auth::id())->findOrFail($applicationId);
+        $application->recordStatus($status);
 
-        ApplicationStatusHistory::create([
-            'application_id' => $application->id,
-            'status' => $newStatus,
-            'changed_at' => now(),
-        ]);
-
-        Flux::toast(text: 'Status auf „'.ApplicationStatus::labelFor($newStatus).'“ gesetzt.', variant: 'success');
+        Flux::toast(text: 'Status auf „'.$status->label().'“ gesetzt.', variant: 'success');
     }
 
     public function export(): StreamedResponse

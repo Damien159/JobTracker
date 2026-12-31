@@ -1,227 +1,209 @@
-<div x-data="{ tab: 'uebersicht' }">
-    <div class="max-w-5xl mx-auto p-6 space-y-6">
-        <a href="{{ route('applications.index') }}" wire:navigate
-            class="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-brand-accent transition-colors">
-            <flux:icon name="arrow-left" class="size-4" />
-            Zurück zu Bewerbungen
-        </a>
+@php
+    $currentStatus = $application->statusHistories->first()?->status ?? 'beworben';
+    $tagList = $application->tags ? array_values(array_filter(array_map('trim', explode(',', $application->tags)))) : [];
+    $contact = $application->contact;
+@endphp
 
-        @php
-            $statusColors = [
-                'beworben' => 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-                'interview' => 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-                'zusage' => 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-                'absage' => 'bg-red-500/10 text-red-600 dark:text-red-400',
-            ];
-            $currentStatus = $application->statusHistories->first()?->status ?? 'beworben';
-            $tagList = $application->tags ? array_map('trim', explode(',', $application->tags)) : [];
-        @endphp
+<div x-data="{
+        tab: 'uebersicht',
+        tabs: ['uebersicht', 'unterlagen'],
+        move(step) {
+            const next = this.tabs[(this.tabs.indexOf(this.tab) + step + this.tabs.length) % this.tabs.length];
+            this.tab = next;
+            this.$nextTick(() => this.$refs['tab-' + next].focus());
+        },
+    }">
+    <x-page :title="$application->job_title" :description="$application->company->name" width="max-w-5xl">
+        <x-slot:before>
+            <a href="{{ route('applications.index') }}" wire:navigate
+                class="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
+                <flux:icon name="arrow-left" variant="micro" class="size-4" />
+                Bewerbungen
+            </a>
+        </x-slot:before>
 
-        {{-- Kopfbereich --}}
-        <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-6">
-            <div class="flex items-start justify-between gap-4">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-brand-dark dark:bg-neutral-700 text-white flex items-center justify-center text-base font-bold shrink-0">
-                        {{ mb_strtoupper(mb_substr($application->company->name, 0, 1)) }}
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-bold">{{ $application->job_title }}</h1>
-                        <p class="text-gray-500 text-sm">{{ $application->company->name }}</p>
-                        <span class="inline-flex items-center h-6 px-2.5 mt-2 rounded-full text-xs font-medium {{ $statusColors[$currentStatus] ?? 'bg-gray-500/10 text-gray-600' }}">
-                            {{ ucfirst($currentStatus) }}
-                        </span>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <flux:modal.trigger name="edit-application">
-                        <flux:button variant="ghost" class="h-9"
-                            wire:click="$dispatch('open-edit-modal', { applicationId: {{ $application->id }} })">
-                            Bearbeiten
-                        </flux:button>
-                    </flux:modal.trigger>
-                    <flux:modal.trigger name="delete-confirm">
-                        <flux:button variant="danger" class="h-9">Löschen</flux:button>
-                    </flux:modal.trigger>
-                </div>
+        <x-slot:actions>
+            <div class="relative" data-status="{{ \App\Enums\ApplicationStatus::toneFor($currentStatus) }}">
+                <label for="detail-status" class="sr-only">Status</label>
+                <select id="detail-status" wire:change="updateStatus($event.target.value)"
+                    class="status-select h-10 ps-4 pe-9 text-sm">
+                    @foreach (\App\Enums\ApplicationStatus::options() as $value => $label)
+                        <option value="{{ $value }}" @selected($currentStatus === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                <flux:icon name="chevron-down" variant="micro" class="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2" style="color: var(--st-fg)" />
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-100 dark:border-neutral-800 text-sm">
-                <div class="flex items-start gap-2">
-                    <flux:icon name="calendar" class="size-4 text-gray-400 mt-0.5" />
-                    <div>
-                        <p class="text-gray-500 text-xs uppercase tracking-wide">Beworben</p>
-                        <p class="font-medium">{{ $application->application_date->format('d.m.Y') }}</p>
-                    </div>
-                </div>
-                <div class="flex items-start gap-2">
-                    <flux:icon name="globe-alt" class="size-4 text-gray-400 mt-0.5" />
-                    <div>
-                        <p class="text-gray-500 text-xs uppercase tracking-wide">Quelle</p>
-                        <p class="font-medium">{{ ucfirst($application->source) }}</p>
-                    </div>
-                </div>
-                @if ($application->desired_salary)
-                    <div class="flex items-start gap-2">
-                        <flux:icon name="currency-euro" class="size-4 text-gray-400 mt-0.5" />
-                        <div>
-                            <p class="text-gray-500 text-xs uppercase tracking-wide">Gehalt</p>
-                            <p class="font-medium">{{ number_format($application->desired_salary, 0, ',', '.') }} €</p>
-                        </div>
-                    </div>
-                @endif
-                @if ($application->contact)
-                    <div class="flex items-start gap-2">
-                        <flux:icon name="user" class="size-4 text-gray-400 mt-0.5" />
-                        <div>
-                            <p class="text-gray-500 text-xs uppercase tracking-wide">Kontakt</p>
-                            <p class="font-medium">{{ $application->contact->name }}</p>
-                        </div>
-                    </div>
-                @endif
-            </div>
+            <flux:modal.trigger name="edit-application">
+                <flux:button icon="pencil-square"
+                    wire:click="$dispatch('open-edit-modal', { applicationId: {{ $application->id }} })">
+                    Bearbeiten
+                </flux:button>
+            </flux:modal.trigger>
 
+            <flux:modal.trigger name="delete-confirm">
+                <flux:button variant="ghost" icon="trash">Löschen</flux:button>
+            </flux:modal.trigger>
+        </x-slot:actions>
+
+        {{-- Eckdaten --}}
+        <dl class="panel grid grid-cols-2 gap-x-6 gap-y-5 p-5 sm:p-6 md:grid-cols-4">
+            <div>
+                <dt class="text-sm text-muted">Beworben am</dt>
+                <dd class="mt-1 font-medium text-ink">
+                    <time datetime="{{ $application->application_date->toDateString() }}">{{ $application->application_date->format('d.m.Y') }}</time>
+                </dd>
+            </div>
+            <div>
+                <dt class="text-sm text-muted">Gefunden über</dt>
+                <dd class="mt-1 font-medium text-ink">{{ \App\Enums\ApplicationSource::labelFor($application->source) }}</dd>
+            </div>
+            <div>
+                <dt class="text-sm text-muted">Bewerbungsart</dt>
+                <dd class="mt-1 font-medium text-ink">{{ \App\Enums\ApplicationType::labelFor($application->application_type) }}</dd>
+            </div>
+            <div>
+                <dt class="text-sm text-muted">Gehaltswunsch</dt>
+                <dd class="mt-1 font-medium text-ink">
+                    {{ $application->desired_salary ? number_format((float) $application->desired_salary, 0, ',', '.').' €' : '–' }}
+                </dd>
+            </div>
             @if ($application->job_posting_url)
-                <a href="{{ $application->job_posting_url }}" target="_blank"
-                    class="inline-flex items-center gap-1 text-brand-accent text-sm mt-4">
-                    Zur Stellenausschreibung
-                    <flux:icon name="arrow-top-right-on-square" class="size-3.5" />
-                </a>
+                <div class="col-span-2 md:col-span-4">
+                    <dt class="sr-only">Ausschreibung</dt>
+                    <dd>
+                        <a href="{{ $application->job_posting_url }}" target="_blank" rel="noopener noreferrer"
+                            class="link inline-flex items-center gap-1.5 text-sm">
+                            Ausschreibung öffnen
+                            <flux:icon name="arrow-top-right-on-square" variant="micro" class="size-4" />
+                            <span class="sr-only">(öffnet in neuem Tab)</span>
+                        </a>
+                    </dd>
+                </div>
             @endif
-        </div>
+        </dl>
 
-        {{-- Tab-Leiste --}}
-        <div class="border-b border-gray-200 dark:border-neutral-800 flex gap-6 text-sm">
-            <button @click="tab = 'uebersicht'" :class="tab === 'uebersicht' ? 'text-brand-accent border-brand-accent' : 'text-gray-500 border-transparent'" class="pb-3 border-b-2 font-medium transition-colors">
+        {{-- Tabs --}}
+        <div role="tablist" aria-label="Bereiche der Bewerbung" class="mt-8 flex gap-6 border-b border-line"
+            @keydown.arrow-right.prevent="move(1)" @keydown.arrow-left.prevent="move(-1)">
+            <button type="button" role="tab" id="tab-uebersicht" x-ref="tab-uebersicht" aria-controls="panel-uebersicht"
+                :aria-selected="tab === 'uebersicht'" :tabindex="tab === 'uebersicht' ? 0 : -1" @click="tab = 'uebersicht'"
+                class="-mb-px border-b-2 border-transparent pb-3 text-sm font-medium text-muted hover:text-ink aria-selected:border-brand-accent aria-selected:text-ink"
+                aria-selected="true">
                 Übersicht
             </button>
-            <button @click="tab = 'dokumente'" :class="tab === 'dokumente' ? 'text-brand-accent border-brand-accent' : 'text-gray-500 border-transparent'" class="pb-3 border-b-2 font-medium transition-colors">
-                Dokumente
-            </button>
-            <button @click="tab = 'aufgaben'" :class="tab === 'aufgaben' ? 'text-brand-accent border-brand-accent' : 'text-gray-500 border-transparent'" class="pb-3 border-b-2 font-medium transition-colors">
-                Aufgaben
-            </button>
-            <button @click="tab = 'kommunikation'" :class="tab === 'kommunikation' ? 'text-brand-accent border-brand-accent' : 'text-gray-500 border-transparent'" class="pb-3 border-b-2 font-medium transition-colors">
-                Kommunikation
+            <button type="button" role="tab" id="tab-unterlagen" x-ref="tab-unterlagen" aria-controls="panel-unterlagen"
+                :aria-selected="tab === 'unterlagen'" :tabindex="tab === 'unterlagen' ? 0 : -1" @click="tab = 'unterlagen'"
+                class="-mb-px border-b-2 border-transparent pb-3 text-sm font-medium text-muted hover:text-ink aria-selected:border-brand-accent aria-selected:text-ink"
+                aria-selected="false" tabindex="-1">
+                Unterlagen <span class="tabular text-muted">({{ $application->documents_count }})</span>
             </button>
         </div>
 
-        {{-- Tab: Übersicht --}}
-        <div x-show="tab === 'uebersicht'" class="grid md:grid-cols-3 gap-6">
-            <div class="md:col-span-2 space-y-6">
-                <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-6">
-                    <h2 class="font-bold mb-4">Status-Verlauf</h2>
-                    <ul class="space-y-4">
-                        @foreach ($application->statusHistories->reverse() as $history)
-                            <li class="flex gap-3">
-                                <div class="w-2 h-2 rounded-full bg-brand-accent mt-1.5 shrink-0"></div>
-                                <div>
-                                    <p class="font-medium text-sm">{{ ucfirst($history->status) }}</p>
-                                    <p class="text-xs text-gray-500">{{ $history->changed_at->format('d.m.Y') }}</p>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
+        {{-- Übersicht --}}
+        <div id="panel-uebersicht" role="tabpanel" aria-labelledby="tab-uebersicht" x-show="tab === 'uebersicht'"
+            class="mt-6 grid gap-6 md:grid-cols-3">
+            <div class="space-y-6 md:col-span-2">
+                <section aria-labelledby="history-heading" class="panel p-5 sm:p-6">
+                    <h2 id="history-heading" class="text-base font-semibold text-ink">Verlauf</h2>
 
-                @if ($application->notes)
-                    <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-6">
-                        <h2 class="font-bold mb-4">Notizen</h2>
-                        <p class="text-sm whitespace-pre-line text-gray-600 dark:text-gray-300">{{ $application->notes }}</p>
-                    </div>
-                @endif
+                    @if ($application->statusHistories->isEmpty())
+                        <p class="mt-3 text-sm text-muted">Noch kein Status festgehalten. Wähle oben einen Status, um den Verlauf zu beginnen.</p>
+                    @else
+                        <ol class="mt-5 space-y-5 border-s border-line ps-5">
+                            @foreach ($application->statusHistories as $history)
+                                <li wire:key="history-{{ $history->id }}" class="relative" data-status="{{ \App\Enums\ApplicationStatus::toneFor($history->status) }}">
+                                    <span class="status-dot absolute top-1.5 -start-[1.5625rem] ring-4 ring-surface" aria-hidden="true"></span>
+                                    <p class="text-sm font-medium text-ink">{{ \App\Enums\ApplicationStatus::labelFor($history->status) }}</p>
+                                    <p class="text-sm text-muted">
+                                        <time datetime="{{ $history->changed_at->toIso8601String() }}">{{ $history->changed_at->translatedFormat('j. F Y') }}</time>
+                                    </p>
+                                </li>
+                            @endforeach
+                        </ol>
+                    @endif
+                </section>
+
+                <section aria-labelledby="notes-heading" class="panel p-5 sm:p-6">
+                    <h2 id="notes-heading" class="text-base font-semibold text-ink">Notizen</h2>
+                    @if ($application->notes)
+                        <p class="mt-3 max-w-prose text-sm leading-relaxed whitespace-pre-line text-ink">{{ $application->notes }}</p>
+                    @else
+                        <p class="mt-3 text-sm text-muted">Keine Notizen. Über „Bearbeiten“ kannst du festhalten, was du dir merken willst.</p>
+                    @endif
+                </section>
             </div>
 
             <div class="space-y-6">
-                @if ($application->contact)
-                    <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-6">
-                        <h2 class="font-bold mb-4">Ansprechpartner</h2>
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-10 h-10 rounded-full bg-brand-gray/20 text-brand-dark dark:text-white flex items-center justify-center text-sm font-bold shrink-0">
-                                {{ mb_strtoupper(mb_substr($application->contact->name, 0, 1)) }}
-                            </div>
-                            <div>
-                                <p class="font-medium text-sm">{{ $application->contact->name }}</p>
-                                @if ($application->contact->position)
-                                    <p class="text-xs text-gray-500">{{ $application->contact->position }}</p>
+                <section aria-labelledby="contact-heading" class="panel p-5 sm:p-6">
+                    <h2 id="contact-heading" class="text-base font-semibold text-ink">Ansprechperson</h2>
+                    @if ($contact)
+                        <div class="mt-4 flex items-center gap-3">
+                            <x-company-mark :name="$contact->name" />
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-medium text-ink">{{ $contact->name }}</p>
+                                @if ($contact->position)
+                                    <p class="truncate text-sm text-muted">{{ $contact->position }}</p>
                                 @endif
                             </div>
                         </div>
-                        <div class="space-y-1 text-sm text-gray-600 dark:text-gray-300">
-                            @if ($application->contact->email)
-                                <p class="flex items-center gap-2">
-                                    <flux:icon name="envelope" class="size-4 text-gray-400" />
-                                    {{ $application->contact->email }}
-                                </p>
+                        <ul class="mt-4 space-y-2 text-sm">
+                            @if ($contact->email)
+                                <li class="flex items-center gap-2">
+                                    <flux:icon name="envelope" variant="micro" class="size-4 shrink-0 text-muted" />
+                                    <a href="mailto:{{ $contact->email }}" class="link truncate">{{ $contact->email }}</a>
+                                </li>
                             @endif
-                            @if ($application->contact->phone)
-                                <p class="flex items-center gap-2">
-                                    <flux:icon name="phone" class="size-4 text-gray-400" />
-                                    {{ $application->contact->phone }}
-                                </p>
+                            @if ($contact->phone)
+                                <li class="flex items-center gap-2">
+                                    <flux:icon name="phone" variant="micro" class="size-4 shrink-0 text-muted" />
+                                    <a href="tel:{{ preg_replace('/[^\d+]/', '', $contact->phone) }}" class="link">{{ $contact->phone }}</a>
+                                </li>
                             @endif
-                        </div>
-                    </div>
-                @endif
+                        </ul>
+                    @else
+                        <p class="mt-3 text-sm text-muted">Keine Ansprechperson eingetragen.</p>
+                    @endif
+                </section>
 
-                @if (!empty($tagList))
-                    <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-6">
-                        <h2 class="font-bold mb-4">Tags</h2>
-                        <div class="flex flex-wrap gap-2">
+                @if ($tagList !== [])
+                    <section aria-labelledby="tags-heading" class="panel p-5 sm:p-6">
+                        <h2 id="tags-heading" class="text-base font-semibold text-ink">Tags</h2>
+                        <ul class="mt-3 flex flex-wrap gap-2">
                             @foreach ($tagList as $tag)
-                                <span class="px-2.5 py-1 rounded-full text-xs bg-brand-gray/20 text-brand-dark dark:text-white">
-                                    {{ $tag }}
-                                </span>
+                                <li class="rounded-md bg-sunken px-2 py-1 text-xs font-medium text-ink ring-1 ring-line">{{ $tag }}</li>
                             @endforeach
-                        </div>
-                    </div>
+                        </ul>
+                    </section>
                 @endif
             </div>
         </div>
 
-        {{-- Tab: Dokumente --}}
-        <div x-show="tab === 'dokumente'">
-            <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="font-bold">Dokumente</h2>
-                    <flux:icon name="paper-clip" class="size-4 text-gray-400" />
-                </div>
-                <livewire:applications.document-upload :application="$application" :key="'document-upload-' . $application->id" />
-            </div>
+        {{-- Unterlagen --}}
+        <div id="panel-unterlagen" role="tabpanel" aria-labelledby="tab-unterlagen" x-show="tab === 'unterlagen'" x-cloak
+            class="mt-6">
+            <livewire:applications.document-upload :application="$application" :key="'document-upload-'.$application->id" />
         </div>
+    </x-page>
 
-        {{-- Tab: Aufgaben (Platzhalter) --}}
-        <div x-show="tab === 'aufgaben'">
-            <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-10 text-center">
-                <flux:icon name="clipboard-document-check" class="size-8 text-gray-300 mx-auto mb-3" />
-                <p class="text-gray-500 text-sm">Aufgaben sind bald verfügbar.</p>
-            </div>
-        </div>
-
-        {{-- Tab: Kommunikation (Platzhalter) --}}
-        <div x-show="tab === 'kommunikation'">
-            <div class="border border-gray-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 shadow-sm p-10 text-center">
-                <flux:icon name="chat-bubble-left-right" class="size-8 text-gray-300 mx-auto mb-3" />
-                <p class="text-gray-500 text-sm">Kommunikationsverlauf ist bald verfügbar.</p>
-            </div>
-        </div>
-    </div>
-
-    <flux:modal name="edit-application" class="md:w-[600px]">
-        @livewire('applications.edit')
+    <flux:modal name="edit-application" class="w-full md:max-w-2xl">
+        <livewire:applications.edit />
     </flux:modal>
 
-    <flux:modal name="delete-confirm" class="md:w-96">
-        <div class="space-y-4">
-            <flux:heading size="lg">Bewerbung löschen?</flux:heading>
-            <p class="text-sm text-gray-500">
-                Diese Aktion kann nicht rückgängig gemacht werden. Die Bewerbung und ihr Verlauf werden endgültig
-                gelöscht.
-            </p>
-            <div class="flex justify-end gap-3">
+    <flux:modal name="delete-confirm" class="w-full md:max-w-md">
+        <div class="space-y-5">
+            <div>
+                <flux:heading size="lg" level="2">Bewerbung löschen?</flux:heading>
+                <flux:text class="mt-2">
+                    „{{ $application->job_title }}“ bei {{ $application->company->name }} wird mit Verlauf und allen
+                    Unterlagen endgültig gelöscht. Das lässt sich nicht rückgängig machen.
+                </flux:text>
+            </div>
+            <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                 <flux:modal.close>
-                    <flux:button variant="ghost">Abbrechen</flux:button>
+                    <flux:button variant="ghost" class="w-full sm:w-auto">Abbrechen</flux:button>
                 </flux:modal.close>
-                <flux:button variant="danger" wire:click="delete">Endgültig löschen</flux:button>
+                <flux:button variant="danger" wire:click="delete" class="w-full sm:w-auto">Endgültig löschen</flux:button>
             </div>
         </div>
     </flux:modal>
