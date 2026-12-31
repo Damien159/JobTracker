@@ -42,7 +42,8 @@
             </flux:modal.trigger>
 
             <flux:modal.trigger name="delete-confirm">
-                <flux:button variant="ghost" icon="trash">Löschen</flux:button>
+                {{-- auf schmalen Bildschirmen nur das Symbol, sonst rutscht der Button allein in eine zweite Zeile --}}
+                <flux:button variant="ghost" icon="trash" title="Löschen"><span class="max-sm:sr-only">Löschen</span></flux:button>
             </flux:modal.trigger>
         </x-slot:actions>
 
