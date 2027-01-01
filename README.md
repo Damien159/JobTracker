@@ -10,7 +10,7 @@ Bewerbungen an einem Ort verwalten: Status verfolgen, Unterlagen ablegen, rechtz
 
 ## Inhalt
 
-[Über das Projekt](#über-das-projekt) · [Tech-Stack](#tech-stack) · [Funktionen](#funktionen) · [Ordner-Import](#ordner-import) · [Design](#design) · [Lokale Einrichtung](#lokale-einrichtung) · [Tests](#tests)
+[Über das Projekt](#über-das-projekt) · [Tech-Stack](#tech-stack) · [Funktionen](#funktionen) · [Ordner-Import](#ordner-import) · [Lokale Einrichtung](#lokale-einrichtung) · [Tests](#tests) · [Geplant](#geplant)
 
 ## Über das Projekt
 
