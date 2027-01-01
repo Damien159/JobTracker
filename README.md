@@ -163,10 +163,15 @@ Führt Code-Stil (Pint), statische Analyse (PHPStan) und die Pest-Tests aus.
 
 ## Fehlerbehebung
 
+<details>
+<summary>Häufige Probleme</summary>
+
 - **Upload schlägt fehl:** Upload-Limits in der `php.ini` prüfen und PHP neu starten.
 - **Neue Styles fehlen:** `npm run build` ausführen.
 - **Oberfläche auf Englisch:** `APP_LOCALE=de` in der `.env` setzen, danach `php artisan config:clear`.
 - **Keine E-Mails:** Mit `MAIL_MAILER=log` landen sie nur in `storage/logs/laravel.log`.
+
+</details>
 
 ## Bekannte Einschränkungen
 
