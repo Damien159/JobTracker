@@ -54,6 +54,8 @@ Die festen Werte (Status, Quelle, Bewerbungsart, Dokumenttyp) sind als Enums in 
 - Jede Aktion wird mit einer kurzen Meldung bestätigt (gespeichert, Status geändert, gelöscht, hochgeladen)
 - Löschen nur nach Bestätigung, die die betroffene Bewerbung nennt
 - Nachfass-Erinnerungen am Dashboard und auf Wunsch per E-Mail
+- CSV-Export unter „Bewerbungen“: übernimmt Suche, Filter und Sortierung, Semikolon als Trennzeichen für Excel
+- Filter stehen in der URL und lassen sich als Lesezeichen speichern
 - Oberfläche auf Deutsch (`APP_LOCALE=de`), auch die Fehlerseiten (404, 419 „Sitzung abgelaufen“, 500 und weitere)
 
 ## Ordner-Import
@@ -67,10 +69,6 @@ Unter „Ordner importieren“ lässt sich ein Bewerbungsordner in den Browser z
 - **Lebenslauf:** dient als Vergleich, damit eigene Kontaktdaten nicht als Ansprechpartner übernommen werden.
 
 Die Dateiart wird am Dateinamen erkannt (`Lebenslauf`, `CV`, `Motivation`, `Anschreiben`). Vor dem Speichern lassen sich alle Werte prüfen und korrigieren. Ein Ordner, der schon importiert wurde, wird erkannt und nicht doppelt angelegt.
-
-## CSV-Export
-
-Der Export in der Übersicht übernimmt Suche, Filter und Sortierung der Liste. Die Datei nutzt Semikolon als Trennzeichen und öffnet sich direkt in Excel. Status, Quelle und Bewerbungsart stehen als lesbare Bezeichnungen in der Datei.
 
 ## Datenschutz und Sicherheit
 
