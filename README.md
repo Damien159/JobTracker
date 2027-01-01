@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/Damien159/JobTracker/actions/workflows/tests.yml/badge.svg)](https://github.com/Damien159/JobTracker/actions/workflows/tests.yml)
 
-Laravel/Livewire Webanwendung zur zentralen Verwaltung, Organisation und statistischen Auswertung von Bewerbungen. Mit Dashboard, Statusverlauf, Dokumentenablage und Import ganzer Bewerbungsordner.
+Bewerbungen an einem Ort verwalten: Status verfolgen, Unterlagen ablegen, rechtzeitig nachfassen und ganze Bewerbungsordner per Drag-and-drop importieren.
 
 ## Inhalt
 
