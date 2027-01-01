@@ -38,13 +38,13 @@ Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verlie
 
 Die festen Werte (Status, Quelle, Bewerbungsart, Dokumenttyp) sind als Enums in `app/Enums` beschrieben. In der Datenbank stehen sie weiterhin als Text.
 
-**Seiten:**
-- **Übersicht:** Pipeline aller Bewerbungen nach Status mit Interview-Rate, Nachfass-Liste, Bewerbungen pro Monat (letzte 6 Monate), neueste Bewerbungen und letzte Statusänderungen
-- **Bewerbungen:** Liste mit Suche, Filter nach Status, Quelle und Zeitraum, Sortierung und CSV-Export. Die Filter stehen in der URL und lassen sich als Lesezeichen speichern. Ab Tablet-Breite als Tabelle, auf dem Smartphone als Kartenliste.
-- **Detailseite:** Eckdaten, Ansprechperson, Notizen, Tags, Statusverlauf und Unterlagen in Tabs
-- **Unternehmen, Kontakte, Unterlagen:** durchsuchbare Übersichten über alle Bewerbungen hinweg
-- **Ordner importieren:** siehe [Ordner-Import](#ordner-import)
-- **Einstellungen:** Profil, Passwort, Zwei-Faktor-Authentifizierung, Passkeys und Darstellung (hell, dunkel, System)
+| Seite | Inhalt |
+| --- | --- |
+| Übersicht | Status-Verteilung mit Interview-Rate, Nachfass-Liste, Bewerbungen pro Monat (6 Monate), neueste Bewerbungen und Statusänderungen |
+| Bewerbungen | Suche, Filter (Status, Quelle, Zeitraum), Sortierung und CSV-Export; auf dem Smartphone als Kartenliste |
+| Detailseite | Eckdaten, Ansprechperson, Notizen, Tags, Statusverlauf und Unterlagen |
+| Unternehmen, Kontakte, Unterlagen | durchsuchbare Übersichten über alle Bewerbungen |
+| Einstellungen | Profil, Passwort, Zwei-Faktor-Authentifizierung, Passkeys, hell und dunkel |
 
 ![Bewerbungsliste mit Suche, Filtern und Status](docs/screenshots/bewerbungen.png)
 
