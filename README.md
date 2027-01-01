@@ -73,19 +73,9 @@ Die Dateiart wird am Dateinamen erkannt (`Lebenslauf`, `CV`, `Motivation`, `Ansc
 
 ## Design
 
-Die Markenfarben haben feste Rollen:
+Graphit (`#333333`) und Magenta (`#FD105E`) sind die Markenfarben, Schrift ist Schibsted Grotesk. Jeder Status hat in Liste, Dashboard und Detailseite denselben Farbton (`resources/css/app.css`).
 
-| Farbe | Rolle |
-| --- | --- |
-| `#333333` Graphit | dunkle Fläche, Text im hellen Modus |
-| `#474747` Schiefer | Linien und Flächen im dunklen Modus |
-| `#FD105E` Magenta | Marke, Fokusrahmen, Diagramme |
-| `#D6004F` | Buttons: weißer Text darauf erreicht 5,3:1 (auf `#FD105E` nur 3,9:1) |
-| `#C2004A` / `#FF7AA3` | Links und Akzenttext im hellen / dunklen Modus |
-
-Jeder Status hat einen eigenen Ton: Beworben Schiefergrau-Blau, Interview Bernstein, Zusage Magenta, Absage Grau. Die Töne kommen aus CSS-Variablen (`[data-status]` in `resources/css/app.css`) und gelten in Liste, Dashboard und Detailseite gleich.
-
-Schrift ist Schibsted Grotesk. Zahlen in Kennzahlen und Tabellen nutzen gleich breite Ziffern. Alle Farben erreichen in beiden Modi mindestens WCAG AA, die Seiten haben einen Sprunglink zum Inhalt und eine sichtbare Tastaturmarkierung, und Animationen entfallen bei „Bewegung reduzieren“.
+Alle Farben erreichen hell und dunkel mindestens WCAG AA. Dazu kommen ein Sprunglink zum Inhalt, eine sichtbare Tastaturmarkierung und reduzierte Animationen bei „Bewegung reduzieren“.
 
 ## Datenmodell
 
