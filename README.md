@@ -60,6 +60,8 @@ Die festen Werte (Status, Quelle, Bewerbungsart, Dokumenttyp) sind als Enums in 
 
 Unter „Ordner importieren“ lässt sich ein Bewerbungsordner in den Browser ziehen.
 
+![Ablagefläche für den Bewerbungsordner](docs/screenshots/import.png)
+
 - **Ordnername:** liefert Firma, Bewerbungsdatum und Status, zum Beispiel `Acme GmbH 01.09.2026 Absage`.
 - **Motivationsschreiben:** liefert Jobtitel (Zeile „Bewerbung als …“), Ansprechperson, E-Mail und Telefon.
 - **Lebenslauf:** dient als Vergleich, damit eigene Kontaktdaten nicht als Ansprechpartner übernommen werden.
