@@ -46,6 +46,8 @@ Die festen Werte (Status, Quelle, Bewerbungsart, Dokumenttyp) sind als Enums in 
 - **Ordner importieren:** siehe [Ordner-Import](#ordner-import)
 - **Einstellungen:** Profil, Passwort, Zwei-Faktor-Authentifizierung, Passkeys und Darstellung (hell, dunkel, System)
 
+![Bewerbungsliste mit Suche, Filtern und Status](docs/screenshots/bewerbungen.png)
+
 **Bedienung:**
 - Bewerbungen anlegen und bearbeiten im Dialog, mit Vorschlägen für bestehende Firmen und Kontakte
 - Status direkt in der Liste oder auf der Detailseite ändern
