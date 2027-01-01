@@ -29,15 +29,6 @@ Entstanden ist es aus dem eigenen Bedarf: Wer viele Bewerbungen schreibt, verlie
 
 ## Funktionen
 
-**Datenmodell:**
-- `companies` – Firmen (je Benutzer)
-- `contacts` – Ansprechpartner (je Firma und Benutzer)
-- `applications` – Bewerbungen (Position, Datum, Gehaltswunsch, Bewerbungsart, Quelle, u. a.)
-- `application_status_histories` – Verlauf der Bewerbungsstatus (aktueller Status ergibt sich aus dem neuesten Eintrag)
-- `application_documents` – Lebenslauf, Anschreiben und sonstige Unterlagen zu einer Bewerbung
-
-Die festen Werte (Status, Quelle, Bewerbungsart, Dokumenttyp) sind als Enums in `app/Enums` beschrieben. In der Datenbank stehen sie weiterhin als Text.
-
 | Seite | Inhalt |
 | --- | --- |
 | Übersicht | Status-Verteilung mit Interview-Rate, Nachfass-Liste, Bewerbungen pro Monat (6 Monate), neueste Bewerbungen und Statusänderungen |
@@ -95,6 +86,16 @@ Die Markenfarben haben feste Rollen:
 Jeder Status hat einen eigenen Ton: Beworben Schiefergrau-Blau, Interview Bernstein, Zusage Magenta, Absage Grau. Die Töne kommen aus CSS-Variablen (`[data-status]` in `resources/css/app.css`) und gelten in Liste, Dashboard und Detailseite gleich.
 
 Schrift ist Schibsted Grotesk. Zahlen in Kennzahlen und Tabellen nutzen gleich breite Ziffern. Alle Farben erreichen in beiden Modi mindestens WCAG AA, die Seiten haben einen Sprunglink zum Inhalt und eine sichtbare Tastaturmarkierung, und Animationen entfallen bei „Bewegung reduzieren“.
+
+## Datenmodell
+
+- `companies` – Firmen (je Benutzer)
+- `contacts` – Ansprechpartner (je Firma und Benutzer)
+- `applications` – Bewerbungen (Position, Datum, Gehaltswunsch, Bewerbungsart, Quelle, u. a.)
+- `application_status_histories` – Verlauf der Bewerbungsstatus (aktueller Status ergibt sich aus dem neuesten Eintrag)
+- `application_documents` – Lebenslauf, Anschreiben und sonstige Unterlagen zu einer Bewerbung
+
+Die festen Werte (Status, Quelle, Bewerbungsart, Dokumenttyp) sind als Enums in `app/Enums` beschrieben. In der Datenbank stehen sie weiterhin als Text.
 
 ## Projektstruktur
 
