@@ -4,6 +4,10 @@
 
 Bewerbungen an einem Ort verwalten: Status verfolgen, Unterlagen ablegen, rechtzeitig nachfassen und ganze Bewerbungsordner per Drag-and-drop importieren.
 
+![Übersicht mit Status-Verteilung, Nachfass-Liste und Bewerbungen pro Monat](docs/screenshots/dashboard.png)
+
+*Alle Screenshots zeigen erfundene Demo-Daten.*
+
 ## Inhalt
 
 [Über das Projekt](#über-das-projekt) · [Tech-Stack](#tech-stack) · [Funktionen](#funktionen) · [Ordner-Import](#ordner-import) · [Design](#design) · [Lokale Einrichtung](#lokale-einrichtung) · [Tests](#tests)
