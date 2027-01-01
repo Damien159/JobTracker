@@ -1,5 +1,7 @@
 # JobTracker
 
+[![tests](https://github.com/Damien159/JobTracker/actions/workflows/tests.yml/badge.svg)](https://github.com/Damien159/JobTracker/actions/workflows/tests.yml)
+
 Laravel/Livewire Webanwendung zur zentralen Verwaltung, Organisation und statistischen Auswertung von Bewerbungen. Mit Dashboard, Statusverlauf, Dokumentenablage und Import ganzer Bewerbungsordner.
 
 ## Inhalt
