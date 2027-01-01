@@ -100,14 +100,16 @@ Die festen Werte (Status, Quelle, Bewerbungsart, Dokumenttyp) sind als Enums in 
 | `lang/de` | deutsche Texte und Validierungsmeldungen |
 | `tests/Feature`, `tests/Unit` | Pest-Tests |
 
-## Voraussetzungen
+## Lokale Einrichtung
+
+### Voraussetzungen
 
 - PHP 8.4 oder neuer mit den Erweiterungen `zip`, `mbstring` und dem passenden PDO-Treiber
 - Composer 2
 - Node.js 22
 - MySQL oder SQLite
 
-## Lokale Einrichtung
+### Installation
 
 ```bash
 composer setup
@@ -116,20 +118,13 @@ composer run dev
 
 `composer setup` installiert alle Abhängigkeiten, legt die `.env` an, migriert die Datenbank und baut die Assets. Standard ist SQLite. Für MySQL vorher `.env` aus `.env.example` kopieren und die `DB_*`-Werte anpassen.
 
-Für eine deutsche Oberfläche in der `.env`:
-
-```ini
-APP_NAME=JobTracker
-APP_LOCALE=de
-```
-
 Nach einem Update einer bestehenden Installation zuerst die Datenbank sichern, dann:
 
 ```bash
 php artisan migrate
 ```
 
-## Upload-Limits
+### Upload-Limits
 
 Für den Ordner-Import reichen die Standardwerte von PHP nicht aus. In der `php.ini`:
 
